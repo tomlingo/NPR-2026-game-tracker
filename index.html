@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Games of 2026 checklist</title>
+<meta name="claude:search" content="A personal checklist of 93 standout video, VR and tabletop games of 2026, with the platforms each one plays on. Mark games as playing, played or won't play, rate them out of five stars, keep a note on each, filter by platform or status, and search by title or genre. Each game shows its cover art, and a wall of covers at the top turns from grey to full colour as games get played, like a sticker album or backlog tracker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday hobby tracker, upbeat but tidy
+   IDEA a collector's sticker album: a wall of empty slots you fill as you play
+   PICTURE 93 cover tiles on a cobalt band, grey until played, full colour and ringed yellow once played, the count large beside the title
+   COLOUR cobalt band, white page, signal yellow for played, ink text
+   TYPE Archivo 800 for display, Archivo 400/500 for text
+   LAYOUT title and count across the top, tile wall full width beneath; then controls and a one-column checklist; phone stacks the same */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1020);--ink:light-dark(#11131f,#eef0ff);--mute:light-dark(#5a5f78,#a3a8c8);--line:light-dark(#e3e5ef,#262a45);--band:light-dark(#2433e6,#1a24a8);--hit:#ffd23f;--hitInk:#1b1600;--chip:light-dark(#f1f2f8,#1b1e36);--row:light-dark(#fffbe6,#2a2610)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--band);color:#fff}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 32px;margin-bottom:22px}
+h1{font-weight:800;font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.sub{margin:8px 0 0;color:#dfe3ff;font-size:16px;max-width:60ch}
+.sub a{color:#fff}
+.count{text-align:right}
+.count b{display:block;font-weight:800;font-size:clamp(44px,8vw,72px);line-height:1;letter-spacing:-.03em;white-space:nowrap}
+.count span{color:#dfe3ff}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:5px}
+.tile{position:relative;aspect-ratio:2/3;border:0;border-radius:5px;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.28);cursor:pointer;padding:0;overflow:hidden;transition:transform .2s}
+.tile img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) brightness(.75);opacity:.5}
+.tile:hover{transform:translateY(-2px)}
+.tile:hover img{opacity:.8}
+.tile.on{box-shadow:0 0 0 3px var(--hit)}
+.tile.on img{filter:none;opacity:1}
+.tile.on::after{content:"";position:absolute;right:3px;bottom:3px;width:14px;height:14px;border-radius:50%;background:var(--hit) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231b1600' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E") center/10px no-repeat}
+.tile .nc{display:grid;place-items:center;height:100%;padding:2px;font-size:9px;font-weight:700;line-height:1.1;color:#fff;text-align:center;opacity:.6;overflow-wrap:anywhere}
+.tile.on .nc{background:var(--hit);color:var(--hitInk);opacity:1}
+.tile:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.cover{grid-row:span 3;width:56px;aspect-ratio:2/3;border-radius:6px;overflow:hidden;background:var(--chip);box-shadow:0 1px 0 var(--line)}
+.cover img{width:100%;height:100%;object-fit:cover;display:block}
+.cover.nc{display:grid;place-items:center;padding:4px;font-size:10px;font-weight:700;line-height:1.15;text-align:center;color:var(--mute);overflow-wrap:anywhere}
+.meter{height:8px;border-radius:4px;background:rgba(255,255,255,.18);margin-top:18px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--hit);transition:width .3s}
+.bar{position:sticky;top:0;z-index:2;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding-block:12px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.search{flex:1 1 220px;font:inherit;font-size:16px;height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.search:focus{outline:none;border-color:var(--band)}
+.seg{display:flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{font:inherit;font-size:15px;height:41px;padding:0 14px;border:0;background:transparent;color:var(--ink);cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{font:inherit;font-size:14px;min-height:38px;padding:0 12px;border:1.5px solid transparent;border-radius:999px;background:var(--chip);color:var(--ink);cursor:pointer;white-space:nowrap}
+.chip small{color:var(--mute);font-size:13px;margin-left:4px;font-variant-numeric:tabular-nums}
+.chip[aria-pressed=true]{background:var(--band);color:#fff}
+.chip[aria-pressed=true] small{color:#dfe3ff}
+button:focus-visible,.chip:focus-visible{outline:3px solid var(--band);outline-offset:2px}
+.status{margin:10px 0 0;font-size:13px;color:var(--mute)}
+ol{list-style:none;margin:0;padding:0}
+li{border-bottom:1px solid var(--line)}
+li label{display:grid;grid-template-columns:44px 56px minmax(0,1fr);align-items:start;gap:4px 14px;padding:14px 8px;cursor:pointer;border-radius:8px}
+li label:hover{background:var(--chip)}
+li.on label{background:var(--row)}
+li.flash label{animation:fl 1.2s}
+@keyframes fl{0%,40%{box-shadow:inset 0 0 0 3px var(--band)}100%{box-shadow:none}}
+.box{grid-row:span 3;align-self:center;width:44px;height:44px;border-radius:10px;border:2px solid var(--line);display:grid;place-items:center;background:var(--bg);transition:background .2s}
+.box svg{width:24px;height:24px;opacity:0;transition:opacity .2s}
+li.on .box{background:var(--hit);border-color:var(--hit)}
+li.on .box svg{opacity:1}
+input[type=checkbox]{position:absolute;opacity:0;pointer-events:none}
+li label:has(input:focus-visible) .box{outline:3px solid var(--band);outline-offset:2px}
+.t,.pl,.meta{grid-column:3}
+.t{font-weight:700;font-size:17px;line-height:1.3}
+.n{color:var(--mute);font-weight:500;font-size:13px;margin-right:6px;font-variant-numeric:tabular-nums}
+.pl{display:flex;flex-wrap:wrap;gap:6px}
+.pl span{font-size:13px;padding:2px 8px;border-radius:5px;background:var(--chip);white-space:nowrap}
+li.on .pl span{background:color-mix(in srgb,var(--hit) 30%,var(--bg))}
+.meta{font-size:14px;color:var(--mute)}
+.empty{padding:40px 8px;color:var(--mute);text-align:center}
+[hidden]{display:none!important}
+li.g{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 8px}
+.play,.skip{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:14px;font-weight:500;min-height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:10px;background:transparent;color:var(--mute);cursor:pointer;white-space:nowrap}
+.play svg,.skip svg{width:16px;height:16px;flex:none}
+.play:hover,.skip:hover{border-color:var(--mute);color:var(--ink)}
+.skip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.play[aria-pressed=true]{background:var(--band);border-color:var(--band);color:#fff}
+.act{display:flex;flex-direction:column;align-items:flex-end;gap:4px;padding:8px 0}
+.btns{display:flex;flex-wrap:wrap;gap:6px}
+.notebtn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:14px;font-weight:500;min-height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:10px;background:transparent;color:var(--mute);cursor:pointer;white-space:nowrap}
+.notebtn svg{width:16px;height:16px;flex:none}
+.notebtn:hover{border-color:var(--mute);color:var(--ink)}
+.notebtn.has{border-color:var(--band);color:var(--band)}
+.note{grid-column:1/-1;padding:0 8px 14px 136px}
+.note textarea{display:block;width:100%;min-height:72px;font:inherit;font-size:16px;line-height:1.45;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);resize:vertical;field-sizing:content;max-height:320px}
+.note textarea:focus{outline:none;border-color:var(--band)}
+.note small{display:block;margin-top:4px;font-size:13px;color:var(--mute)}
+.stars{display:flex}
+li:not(.on):not(.now) .stars{display:none}
+.star{width:40px;height:40px;border:0;background:none;padding:0;cursor:pointer;color:var(--line);display:grid;place-items:center;border-radius:8px}
+.star svg{width:24px;height:24px}
+.star.lit{color:#f2a900}
+.stars:hover .star{color:#f2a900}
+.stars .star:hover~.star{color:var(--line)}
+li.now label{background:light-dark(#eef0ff,#191d3d)}
+.tile.now{box-shadow:0 0 0 3px #fff}
+.tile.now img{filter:none;opacity:1}
+.tile.now .nc{background:#fff;color:var(--band);opacity:1}
+.tile.now::after{content:"";position:absolute;right:3px;bottom:3px;width:14px;height:14px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14l11-7z' fill='%232433e6'/%3E%3C/svg%3E") center/10px no-repeat}
+.nowp{margin:14px 0 0;color:#dfe3ff;font-size:15px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.nowp button{font:inherit;font-size:15px;font-weight:500;color:#fff;background:rgba(255,255,255,.16);border:0;border-radius:999px;padding:0 12px;min-height:34px;cursor:pointer}
+.nowp button:hover{background:rgba(255,255,255,.28)}
+.sort{font:inherit;font-size:15px;height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:0 10px}
+ol#list{display:flex;flex-direction:column}
+.seg{overflow-x:auto}
+li.out label{opacity:.5}
+li.out .t{text-decoration:line-through;text-decoration-thickness:2px}
+li.out .cover img{filter:grayscale(1)}
+.tile.out img{opacity:.12}
+.tile.out .nc{opacity:.25}
+.tile.out::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent calc(50% - 1px),rgba(255,255,255,.75) 50%,transparent calc(50% + 1px))}
+footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:inherit}
+@media(max-width:600px){.count{text-align:left}.wall{grid-template-columns:repeat(auto-fill,minmax(30px,1fr));gap:4px}.tile{border-radius:3px}.cover{width:48px}li label{grid-template-columns:44px 48px minmax(0,1fr);gap:4px 10px}.seg{width:100%}.seg button{flex:1;padding:0 6px;font-size:14px}li label{padding:12px 4px}li.g{grid-template-columns:minmax(0,1fr)}.act{align-items:flex-start;margin-left:116px;padding:0 0 12px}.play,.skip,.notebtn{min-height:40px}.note{padding:0 4px 12px}}
+@media(max-width:900px){.bar{position:static}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Games of 2026: my checklist</h1>
+        <p class="sub">The 93 picks from NPR staff's best games of 2026, with where each one plays. Mark what you're playing, tick it when you're done and give it stars, or mark it won't play to take it off your list.</p>
+      </div>
+      <div class="count"><b id="cnt">0 / 93</b><span id="pct">played</span></div>
+    </div>
+    <div class="wall" id="wall" aria-label="All 93 games, in colour when played"></div>
+    <div class="meter"><i id="meter"></i></div>
+    <div class="nowp" id="nowp" hidden></div>
+  </div>
+</header>
+
+<div class="bar band" style="padding-block:12px">
+  <div class="wrap">
+    <div class="ctl">
+      <input class="search" id="q" type="search" placeholder="Search title, genre, staffer or notes" aria-label="Search games">
+      <div class="seg" role="group" aria-label="Played status">
+        <button type="button" data-s="all" aria-pressed="true">All</button>
+        <button type="button" data-s="now" aria-pressed="false">Playing</button>
+        <button type="button" data-s="todo" aria-pressed="false">Not played</button>
+        <button type="button" data-s="done" aria-pressed="false">Played</button>
+        <button type="button" data-s="out" aria-pressed="false">Won't play</button>
+      </div>
+      <select class="sort" id="sort" aria-label="Sort games"><option value="list">NPR order</option><option value="rating">Highest rated</option></select>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Platform"></div>
+  </div>
+</div>
+
+<main class="band" style="padding-top:8px">
+  <div class="wrap">
+    <p class="status" id="status">Loading your saved games…</p>
+    <ol id="list"></ol>
+  </div>
+</main>
+
+<footer class="band">
+  <div class="wrap">List and platforms from <a href="https://www.npr.org/2026/12/09/nx-s1-6047514/best-games-2026-npr-gta-zelda">The best games of 2026, picked by NPR's staff</a> (December 9, 2026). Your ticks are private to you. Cover art belongs to each game's publisher, from Steam, Wikipedia and BoardGameGeek.</div>
+</footer>
+
+<script>
+{
+const G=[
+["Deep Regrets & Even Deeper Regrets","Tabletop","Competitive multiplayer, Horror","Vanessa McGinnis"],
+["TR-49","Mobile, Nintendo Switch, Nintendo Switch 2, PC","For new gamers, Puzzle","Michael Lipkin"],
+["Big Walk","Nintendo Switch 2, PC, PlayStation 5","Adventure, Puzzle, Cooperative multiplayer","Nicole Carpenter"],
+["Mewgenics","PC","Roguelike/lite, Simulation, Strategy","James Mastromarino"],
+["Final Fantasy Resonance","Nintendo Switch, Nintendo Switch 2, PC, PlayStation 5, Xbox Series X/S","Cozy, For new gamers, Great for kids, RPG","Lindsay Totty"],
+["Orbitals","Nintendo Switch 2","Adventure, Cooperative multiplayer, Puzzle","Angelique Silva"],
+["NBA The Run","PC, PlayStation 5, Xbox Series X/S","Competitive multiplayer","Jonas Adams"],
+["Battlestar Galactica: Scattered Hopes","PC","Action, Roguelike/lite, RPG, Simulation, Strategy","Allen Walden"],
+["Librarian: Tidy Up the Arcane Library!","PC","Cozy, For new gamers, Puzzle, Simulation","Natalia Fidelholtz"],
+["Cascadia: Alpine Lakes","Tabletop","Cozy, For new gamers, Puzzle, Strategy","Austin Frank"],
+["Grand Theft Auto 6","PlayStation 5, Xbox Series X/S","Action, Adventure, Simulation","Jason Sheehan"],
+["Star Wars Zero Company","PC, PlayStation 5, Xbox Series X/S","Adventure, RPG, Strategy","Allen Walden"],
+["Stonetop","Tabletop","Cooperative multiplayer, RPG","James Mastromarino"],
+["Sulfur","Nintendo Switch, Nintendo Switch 2, PC, PlayStation 5, Xbox Series X/S","Action, Roguelike/lite","Joshua Ceballos"],
+["Tomodachi Life: Living the Dream","Nintendo Switch, Nintendo Switch 2","Cozy, For new gamers, Great for kids, Simulation","Erica Liao"],
+["Desktop Explorer","PC","Adventure, Puzzle, Horror, For new gamers","Graham Rebhun"],
+["Meccha Chameleon","Nintendo Switch 2, PC","Competitive multiplayer, Cooperative multiplayer, Cozy, For new gamers, Great for kids","Brendon Krantz"],
+["Moomintroll: Winter's Warmth","Nintendo Switch, Nintendo Switch 2, PC, PlayStation 5","Adventure, Cozy, For new gamers, Great for kids, Puzzle","David Streever"],
+["Monomoon","PC","Adventure, Puzzle, Metroidvania","Graham Rebhun"],
+["Fading Echo","Nintendo Switch 2, PC, PlayStation 5, Xbox Series X/S","Action, Adventure, For new gamers, Great for kids, Puzzle, RPG","Jackson Sinnenberg"],
+["Crimson Desert","PC, PlayStation 5, Xbox Series X/S","Action, Adventure, RPG, Simulation","Jason Rodriguez"],
+["Cairn","PC, PlayStation 5","Adventure, Simulation","Ryan Gallagher"],
+["Retro Rewind","PC","Simulation, For new gamers","Kelly Crissy-Nickerson"],
+["Hermit and Pig","PC","Adventure, RPG","Josh Broadwell"],
+["Esoteric Ebb","PC","Adventure, Cozy, RPG","Suzanne Nuyen"],
+["Assassin's Creed: Black Flag Resynced","PC, PlayStation 5, Xbox Series X/S","Action, Adventure","Gabi Looney"],
+["MIO: Memories in Orbit","Nintendo Switch, Nintendo Switch 2, PC, PlayStation 5, Xbox Series X/S","Action, Adventure, Metroidvania","Diego Nicolás Argüello"],
+["Unloop Early Access","VR","Puzzle","Will Mitchell"],
+["Worming from Home","PC","Cozy, Simulation, Strategy","Huck Sweetin"],
+["Cirque","Tabletop","Competitive multiplayer, Cozy, For new gamers, Strategy","Dhanika Pineda"],
+["Confidential Killings","PC","Adventure, Puzzle","Natalia Fidelholtz"],
+["Mina the Hollower","Nintendo Switch, Nintendo Switch 2, PC, PlayStation 5, Xbox Series X/S","Action, Adventure","Graham Rebhun"],
+["Resident Evil Requiem","PC, Nintendo Switch 2, PlayStation 5, Xbox Series X/S","Action, Adventure, Horror","Angel Carreras"],
+["Saros","PlayStation 5","Action, Horror, Roguelike/lite","James Mastromarino"],
+["Onimusha: Way of the Sword","Nintendo Switch 2, PC, PlayStation 5, Xbox Series X/S","Action, Adventure","Vincent Acovino"],
+["Cropdeck","PC","Cozy, For new gamers, Great for kids, Puzzle, Simulation, Strategy, Roguelike/lite","Danny Lore"],
+["Planet Zoo 2","PC, Xbox Series X/S, PlayStation 5","Cozy, Simulation, For new gamers","Carleigh Strange"],
+["Control Resonant","PC, PlayStation 5, Xbox Series X/S","Action, Adventure, Horror","Jason Sheehan"],
+["The Blood of Dawnwalker","PC, PlayStation 5, Xbox Series X/S","Adventure, RPG","Andy Bickerton"],
+["Horse Magnifier: The Full Horse","PC","Puzzle","Becky Brown"],
+["Gambonanza","Mobile, PC","Puzzle, Roguelike/lite, Strategy","Vanessa McGinnis"],
+["Mouse: P.I. for Hire","Nintendo Switch 2, PC, PlayStation 5, Xbox Series X/S","Action","Allen Walden"],
+["Star Wars: Galactic Racer","PC, PlayStation 5, Xbox Series X/S","Racing, Roguelike/lite","Simon Janssen"],
+["The Message From Deep Space","PC","Cozy, Puzzle","Jason Grosman"],
+["Deadlock (closed alpha)","PC, Nintendo Switch 2, PlayStation 5, Xbox Series X/S","Action, Competitive multiplayer","Bryant Denton"],
+["Mixtape","PC, Nintendo Switch 2, PlayStation 5, Xbox Series X/S","Adventure, Cozy, For new gamers","Regina G. Barber"],
+["Forza Horizon 6","PC, Xbox Series X/S","Racing, For new gamers","Julian Ring"],
+["Silver Pines","Nintendo Switch, Nintendo Switch 2, PC, PlayStation 5, Xbox Series X/S","Adventure, Horror, Metroidvania","Angel Carreras"],
+["Motorslice","PC, Xbox Series X/S, PlayStation 5","Action, Adventure","Kahwit Tela"],
+["Marathon","PC, PlayStation 5, Xbox Series X/S","Action, Competitive multiplayer, Cooperative multiplayer","Angie Silva"],
+["Barbie Rewind","Nintendo Switch, Nintendo Switch 2, PC, PlayStation 4, PlayStation 5, Xbox Series X/S","Adventure, For new gamers, Great for kids","Kristian Monroe"],
+["Krillion","Mobile, PC","For new gamers, Puzzle","Jason Grosman"],
+["Pokémon Pokopia","Nintendo Switch 2","Cozy, For new gamers, Great for kids, Simulation","Regina G. Barber"],
+["Super Battle Golf","PC","Competitive multiplayer, For new gamers","Carlos Lopez"],
+["Titanium Court","PC, Mobile, Nintendo Switch, Nintendo Switch 2, PlayStation 5","Puzzle, Strategy","Jonathan Bolding"],
+["Zero Parades: For Dead Spies","PC, PlayStation 5, Nintendo Switch 2, Xbox Series X/S","Adventure, RPG","Khee Hoon Chan"],
+["Funi Raccoon Game","PC","Adventure, Puzzle","Kahwit Tela"],
+["Die in the Dungeon","PC, Nintendo Switch, Nintendo Switch 2","Roguelike/lite, RPG, Strategy","Allen Walden"],
+["Warhammer 40,000: Dawn of War 4","PC","Competitive multiplayer, Cooperative multiplayer, Strategy","Allen Walden"],
+["Fire Emblem: Fortune's Weave","Nintendo Switch 2","RPG, Strategy","Vanessa McGinnis"],
+["Call of Duty: Modern Warfare 4","Nintendo Switch 2, PC, PlayStation 5, Xbox Series X/S","Action, Competitive multiplayer","Libby Ziemelis"],
+["Penguin Colony","PC","Adventure, Horror","Diego Arguello"],
+["Splatoon Raiders","Nintendo Switch 2","Action, Cooperative multiplayer, Roguelike/lite","Angie Silva"],
+["Walk","PC","Cozy, For new gamers, Puzzle","Khee Hoon Chan"],
+["Nintendo Switch Sports Resort","Nintendo Switch 2","Competitive multiplayer, For new gamers, Great for kids","Vanessa McGinnis"],
+["Hope in the City","PC, Xbox Series X/S","Adventure, For new gamers, Puzzle","Natalia Fidelholtz"],
+["Marvel Tōkon: Fighting Souls","PC, PlayStation 5","Action, Competitive multiplayer","Malik Abdullah"],
+["Well Dweller","Nintendo Switch, Nintendo Switch 2, PC, PlayStation 5, Xbox Series X/S","Action, Adventure, Horror, Metroidvania","Jackson Sinnenberg"],
+["Phantom Blade Zero","PC, PlayStation 5","Action, Adventure, RPG","Kwesi Lee"],
+["Forbidden Solitaire","PC","Adventure, Horror, Puzzle","Graham Rebhun"],
+["ReStory","PC","Cozy, Simulation, For new gamers","Graham Rebhun"],
+["Pokémon Champions","Mobile, Nintendo Switch, Nintendo Switch 2","Competitive multiplayer, For new gamers, Strategy","Corey Bridges"],
+["Tom the Postgirl","Nintendo Switch, Nintendo Switch 2, PC","Adventure, For new gamers, Horror","Natalia Fidelholtz"],
+["Sol Cesto","PC","Horror, Roguelike/lite, Puzzle","River Williamson"],
+["007 First Light","PC, PlayStation 5, Xbox Series X/S","Action, Adventure","Yanius Alvarado Matos"],
+["Luna Abyss","PC, PlayStation 5, Xbox Series X/S","Action, Horror","George Yang"],
+["Paralives Early Access","PC","Cozy, Simulation, For new gamers","Carleigh Strange"],
+["Paranormasight: The Mermaid's Curse","Mobile, Nintendo Switch, Nintendo Switch 2, PC","Adventure, For new gamers, Horror, Simulation","James Mastromarino"],
+["Pragmata","Nintendo Switch 2, PC, PlayStation 5, Xbox Series X/S","Action, Adventure","Scott Koperski"],
+["Ledgerbound","PC","RPG, Strategy","Becky Brown"],
+["Ace Combat 8: Wings of Theve","PC, PlayStation 5, Xbox Series X/S","Action, Competitive multiplayer","Hector Castillo"],
+["Gears of War: E-Day","PC, Xbox Series X/S","Action, Competitive multiplayer, Cooperative multiplayer, Horror","Corey Bridges"],
+["Dressmaker","PC","Cozy, For new gamers, Simulation","Ava Pukatch"],
+["Village in the Shade","Nintendo Switch, Nintendo Switch 2, PC, PlayStation 4, PlayStation 5","Cozy, Horror, Simulation","George Yang"],
+["Romeo Is a Dead Man","PC, PlayStation 5, Xbox Series X/S","Action, Adventure","Vincent Acovino"],
+["Lego Batman: Legacy of the Dark Knight","Nintendo Switch 2, PC, PlayStation 5, Xbox Series X/S","Action, Adventure, Cooperative multiplayer, Great for kids, For new gamers","Jason Grosman"],
+["The Legend of Zelda: Ocarina of Time","Nintendo Switch 2","Action, Adventure, For new gamers, Great for kids","Corey Bridges"],
+["Slay the Spire 2 Early Access","PC","Cooperative multiplayer, Roguelike/lite, Strategy","Vanessa McGinnis"],
+["Scarlet Deer Inn","Nintendo Switch, Nintendo Switch 2, PC","Adventure, For new gamers, Horror, Puzzle","Kahwit Tela"],
+["Subnautica 2 Early Access","PC, Xbox Series X/S","Adventure, Cooperative multiplayer, Simulation","Aaron Payne"],
+["Forefront","VR","Action, Competitive multiplayer","Will Mitchell"],
+["Perfect Tides: Station to Station","Nintendo Switch, Nintendo Switch 2, PC","Adventure, Cozy, For new gamers","Luis Aguasvivas"],
+["A Week in Paradise","PC","Adventure, Cozy, For new gamers, Puzzle","Natalia Fidelholtz"]
+];
+const PL=[["PC","PC"],["PlayStation 5","PS5"],["PlayStation 4","PS4"],["Xbox Series X/S","Xbox Series X/S"],["Nintendo Switch 2","Switch 2"],["Nintendo Switch","Switch"],["Mobile","Mobile"],["VR","VR"],["Tabletop","Tabletop"]];
+const short=Object.fromEntries(PL);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const slug=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const games=G.map((g,i)=>({i,id:slug(g[0]),t:g[0],p:g[1].split(", "),tags:g[2],by:g[3]}));
+const ids=new Set(games.map(g=>g.id)),byId=Object.fromEntries(games.map(g=>[g.id,g]));
+const K={played:"games2026-played",skip:"games2026-skip",playing:"games2026-playing",rate:"games2026-ratings",note:"games2026-notes"};
+let status=new Map(),rating=new Map(),notes=new Map();
+const opened=new Set(),dirty=new Set(),noteTimers=new Map(),NOTEMAX=2000;
+try{
+  for(const s of ["played","skip","playing"])for(const id of JSON.parse(localStorage.getItem(K[s])||"[]"))if(ids.has(id)&&!status.has(id))status.set(id,s);
+  for(const [id,r] of Object.entries(JSON.parse(localStorage.getItem(K.rate)||"{}")))if(ids.has(id)&&r>=1&&r<=5)rating.set(id,+r);
+  for(const [id,t] of Object.entries(JSON.parse(localStorage.getItem(K.note)||"{}")))if(ids.has(id)&&typeof t==="string"&&t.trim())notes.set(id,t.slice(0,NOTEMAX));
+}catch(e){}
+function saveLocal(){try{
+  const by=s=>[...status].filter(([,v])=>v===s).map(([id])=>id);
+  for(const s of ["played","skip","playing"])localStorage.setItem(K[s],JSON.stringify(by(s)));
+  localStorage.setItem(K.rate,JSON.stringify(Object.fromEntries(rating)));
+  localStorage.setItem(K.note,JSON.stringify(Object.fromEntries(notes)));
+}catch(e){}}
+const stateOf=id=>status.get(id)||"";
+let view="all",plat="",q="",sort="list";
+let db=null,col=null,live=false;const pending=new Set();
+const $=id=>document.getElementById(id);
+const tick='<svg viewBox="0 0 24 24" fill="none" stroke="#1b1600" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
+const ban='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>';
+const playIcon='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
+const penIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>';
+const starIcon='<svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" fill="currentColor"/></svg>';
+
+const NOCOVER=new Set(["krillion","walk"]);
+const img=g=>NOCOVER.has(g.id)?"":`<img src="covers/${g.id}.jpg" alt="" loading="lazy" decoding="async">`;
+$("wall").innerHTML=games.map(g=>`<button type="button" class="tile" data-id="${g.id}" title="${esc(g.t)}" aria-label="${esc(g.t)}">${img(g)||`<span class="nc">${esc(g.t)}</span>`}</button>`).join("");
+$("list").innerHTML=games.map(g=>`<li class="g" id="g-${g.id}" data-id="${g.id}"><label><input type="checkbox" data-id="${g.id}"><span class="box">${tick}</span>${img(g)?`<span class="cover">${img(g)}</span>`:`<span class="cover nc">${esc(g.t)}</span>`}<span class="t"><span class="n">${g.i+1}</span>${esc(g.t)}</span><span class="pl">${g.p.map(p=>`<span>${esc(short[p]||p)}</span>`).join("")}</span><span class="meta">${esc(g.tags)} · picked by ${esc(g.by)}</span></label><div class="act"><div class="btns"><button type="button" class="play" data-id="${g.id}" aria-pressed="false" aria-label="Playing ${esc(g.t)}">${playIcon}Playing</button><button type="button" class="notebtn" data-id="${g.id}" aria-expanded="false" aria-controls="n-${g.id}" aria-label="Note for ${esc(g.t)}">${penIcon}Note</button><button type="button" class="skip" data-id="${g.id}" aria-pressed="false" aria-label="Won't play ${esc(g.t)}">${ban}Won't play</button></div><div class="stars" role="group" aria-label="Rate ${esc(g.t)}">${[1,2,3,4,5].map(n=>`<button type="button" class="star" data-id="${g.id}" data-n="${n}" aria-label="${n} star${n>1?"s":""}" aria-pressed="false">${starIcon}</button>`).join("")}</div></div><div class="note" id="n-${g.id}" hidden><textarea id="nt-${g.id}" data-id="${g.id}" maxlength="${NOTEMAX}" rows="2" placeholder="Thoughts, where you left off, who recommended it…" aria-label="Note for ${esc(g.t)}"></textarea><small>Saves as you type.</small></div></li>`).join("")+'<li class="empty" id="empty" hidden>No games match these filters.</li>';
+
+function chips(){
+  const tally=list=>{const k=list.filter(g=>stateOf(g.id)!=="skip");return `${k.filter(g=>stateOf(g.id)==="played").length}/${k.length}`};
+  const all=`<button type="button" class="chip" data-p="" aria-pressed="${plat===""}">All platforms <small>${tally(games)}</small></button>`;
+  $("chips").innerHTML=all+PL.map(([p,s])=>`<button type="button" class="chip" data-p="${esc(p)}" aria-pressed="${plat===p}">${esc(s)} <small>${tally(games.filter(g=>g.p.includes(p)))}</small></button>`).join("");
+}
+function render(){
+  const vals=[...status.values()],cnt=s=>vals.filter(v=>v===s).length;
+  const n=cnt("played"),x=cnt("skip"),p=cnt("playing"),goal=games.length-x;
+  $("cnt").textContent=`${n} / ${goal}`;
+  const pc=goal?Math.round(n/goal*100):100;
+  $("pct").textContent=(goal&&n===goal?"all played":`played · ${pc}%`)+(x?` · ${x} won't play`:"");
+  $("meter").style.width=(goal?n/goal*100:100)+"%";
+  const now=games.filter(g=>stateOf(g.id)==="playing");
+  $("nowp").hidden=!now.length;
+  $("nowp").innerHTML=now.length?`<span>Playing now:</span>`+now.map(g=>`<button type="button" data-id="${g.id}">${esc(g.t)}</button>`).join(""):"";
+  for(const t of $("wall").children){const s=stateOf(t.dataset.id);t.classList.toggle("on",s==="played");t.classList.toggle("now",s==="playing");t.classList.toggle("out",s==="skip")}
+  const qq=q.trim().toLowerCase();let shown=0;
+  for(const g of games){
+    const li=$("g-"+g.id),s=stateOf(g.id),r=rating.get(g.id)||0;
+    li.classList.toggle("on",s==="played");li.classList.toggle("now",s==="playing");li.classList.toggle("out",s==="skip");
+    li.querySelector("input").checked=s==="played";
+    li.querySelector(".play").setAttribute("aria-pressed",s==="playing");
+    li.querySelector(".skip").setAttribute("aria-pressed",s==="skip");
+    for(const b of li.querySelectorAll(".star")){const k=+b.dataset.n;b.classList.toggle("lit",k<=r);b.setAttribute("aria-pressed",k===r)}
+    li.style.order=sort==="rating"?String((5-r)*1000+g.i):String(g.i);
+    const nt=notes.get(g.id)||"",ta=$("nt-"+g.id),open=opened.has(g.id);
+    $("n-"+g.id).hidden=!open;
+    if(document.activeElement!==ta&&ta.value!==nt)ta.value=nt;
+    const nb=li.querySelector(".notebtn");nb.setAttribute("aria-expanded",open);nb.classList.toggle("has",!!nt);
+    const want=view==="all"||(view==="now"&&s==="playing")||(view==="done"&&s==="played")||(view==="todo"&&s==="")||(view==="out"&&s==="skip");
+    const vis=want&&(!plat||g.p.includes(plat))&&(!qq||(g.t+" "+g.tags+" "+g.by+" "+nt).toLowerCase().includes(qq));
+    li.hidden=!vis;if(vis)shown++;
+  }
+  $("empty").style.order="99999";
+  $("empty").hidden=shown>0;
+  chips();
+}
+function rec(id){
+  const s=stateOf(id),r=rating.get(id)||0,nt=notes.get(id)||"";
+  if(!s&&!r&&!nt)return null;
+  const o={status:s,played:s==="played",skip:s==="skip",at:new Date().toISOString()};
+  if(r)o.rating=r;
+  if(nt)o.note=nt;
+  return o;
+}
+function push(id){
+  const d=col.doc(id),o=rec(id);
+  (o?d.set(o):d.delete()).catch(()=>{$("status").textContent="Couldn't save to your account just now. Saved in this browser."});
+}
+function save(id){saveLocal();if(col&&live)push(id);else pending.add(id)}
+function setState(id,s){if(s)status.set(id,s);else status.delete(id);render();save(id)}
+function setRating(id,n){if((rating.get(id)||0)===n)rating.delete(id);else rating.set(id,n);render();save(id)}
+function flushNote(id){
+  clearTimeout(noteTimers.get(id));noteTimers.delete(id);
+  if(!dirty.has(id))return;
+  dirty.delete(id);save(id);
+}
+function editNote(id,text){
+  const t=text.slice(0,NOTEMAX);
+  if(t.trim())notes.set(id,t);else notes.delete(id);
+  dirty.add(id);saveLocal();
+  $("g-"+id).querySelector(".notebtn").classList.toggle("has",!!t.trim());
+  clearTimeout(noteTimers.get(id));
+  noteTimers.set(id,setTimeout(()=>flushNote(id),800));
+}
+function jump(id){
+  view="all";plat="";q="";$("q").value="";
+  for(const b of document.querySelectorAll(".seg button"))b.setAttribute("aria-pressed",b.dataset.s==="all");
+  render();
+  const li=$("g-"+id);li.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
+  li.classList.remove("flash");void li.offsetWidth;li.classList.add("flash");
+  li.querySelector("input").focus({preventScroll:true});
+}
+
+$("list").addEventListener("change",e=>{const c=e.target;if(c.matches("input[type=checkbox]"))setState(c.dataset.id,c.checked?"played":"")});
+$("list").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;const id=b.dataset.id;
+  if(b.classList.contains("skip"))setState(id,stateOf(id)==="skip"?"":"skip");
+  else if(b.classList.contains("play"))setState(id,stateOf(id)==="playing"?"":"playing");
+  else if(b.classList.contains("star"))setRating(id,+b.dataset.n);
+  else if(b.classList.contains("notebtn")){
+    if(opened.has(id)){flushNote(id);opened.delete(id);render();return}
+    opened.add(id);render();$("nt-"+id).focus();
+  }
+});
+$("list").addEventListener("input",e=>{const t=e.target;if(t.matches("textarea[data-id]"))editNote(t.dataset.id,t.value)});
+$("list").addEventListener("focusout",e=>{const t=e.target;if(!t.matches("textarea[data-id]"))return;const id=t.dataset.id;flushNote(id)});
+window.addEventListener("pagehide",()=>{for(const id of [...dirty])flushNote(id)});
+$("wall").addEventListener("click",e=>{const t=e.target.closest(".tile");if(t)jump(t.dataset.id)});
+$("nowp").addEventListener("click",e=>{const b=e.target.closest("button");if(b)jump(b.dataset.id)});
+$("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;plat=b.dataset.p;render()});
+document.querySelector(".seg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;view=b.dataset.s;for(const x of document.querySelectorAll(".seg button"))x.setAttribute("aria-pressed",x===b);render()});
+$("q").addEventListener("input",e=>{q=e.target.value;render()});
+$("sort").addEventListener("change",e=>{sort=e.target.value;render()});
+
+render();
+const onClaude=!!(window.claude&&window.claude.use);
+$("status").textContent=onClaude?"Saved in this browser. Connecting to your account…":"Saved in this browser on this device.";
+if(onClaude){
+const timer=setTimeout(()=>{if(!live)$("status").textContent="Saved in this browser only: your account didn't answer."},10000);
+(async()=>{
+  try{
+    db=window.claude&&window.claude.use?await window.claude.use("db"):null;
+    const user=window.claude&&window.claude.use?await window.claude.use("user"):null;
+    if(!db||!user){clearTimeout(timer);$("status").textContent="Saved in this browser only. Sign in to Claude to keep your list on every device.";return}
+    const uid=await user.id();
+    col=db.collection("data/users/"+uid);
+    const unsub=col.onSnapshot(snap=>{
+      if(snap.metadata&&snap.metadata.fromCache&&!live)return;
+      clearTimeout(timer);
+      const s2=new Map(),r2=new Map(),n2=new Map();
+      for(const d of snap.docs){
+        if(!d.exists||!ids.has(d.id))continue;
+        const v=d.data();
+        const s=typeof v.status==="string"?v.status:(v.played?"played":v.skip?"skip":"");
+        if(s==="played"||s==="skip"||s==="playing")s2.set(d.id,s);
+        if(v.rating>=1&&v.rating<=5)r2.set(d.id,+v.rating);
+        if(typeof v.note==="string"&&v.note.trim())n2.set(d.id,v.note.slice(0,NOTEMAX));
+      }
+      for(const id of dirty){n2.delete(id);if(notes.has(id))n2.set(id,notes.get(id))}
+      const first=!live;
+      if(first){
+        live=true;
+        for(const id of pending){
+          s2.delete(id);r2.delete(id);n2.delete(id);
+          if(status.has(id))s2.set(id,status.get(id));
+          if(rating.has(id))r2.set(id,rating.get(id));
+          if(notes.has(id))n2.set(id,notes.get(id));
+        }
+      }
+      status=s2;rating=r2;notes=n2;
+      if(first){for(const id of pending)push(id);pending.clear()}
+      saveLocal();
+      render();
+      $("status").textContent="Saved to your Claude account, private to you, on every device.";
+    },()=>{clearTimeout(timer);$("status").textContent="Saved in this browser only: couldn't reach your account."});
+  }catch(e){clearTimeout(timer);$("status").textContent="Saved in this browser only."}
+})();
+}
+}
+</script>
+</body>
+</html>
