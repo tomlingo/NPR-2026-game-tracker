@@ -26,7 +26,9 @@ header{background:var(--band);color:#fff}
 .top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 32px;margin-bottom:22px}
 h1{font-weight:800;font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
 .sub{margin:8px 0 0;color:#dfe3ff;font-size:16px;max-width:60ch}
-.sub a{color:#fff}
+.sub a{color:#fff;font-weight:700;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
+.sub a:hover{text-decoration-thickness:3px}
+.sub a:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:2px}
 .count{text-align:right}
 .count b{display:block;font-weight:800;font-size:clamp(44px,8vw,72px);line-height:1;letter-spacing:-.03em;white-space:nowrap}
 .count span{color:#dfe3ff}
@@ -135,7 +137,7 @@ footer a{color:inherit}
     <div class="top">
       <div>
         <h1>Games of 2026: my checklist</h1>
-        <p class="sub">The 93 picks from NPR staff's best games of 2026, with where each one plays. Mark what you're playing, tick it when you're done and give it stars, or mark it won't play to take it off your list.</p>
+        <p class="sub">The 93 picks from <a href="https://www.npr.org/2026/12/09/nx-s1-6047514/best-games-2026-npr-gta-zelda" target="_blank" rel="noopener">NPR staff's best games of 2026</a>, with where each one plays. Mark what you're playing, tick it when you're done and give it stars, or mark it won't play to take it off your list.</p>
       </div>
       <div class="count"><b id="cnt">0 / 93</b><span id="pct">played</span></div>
     </div>
