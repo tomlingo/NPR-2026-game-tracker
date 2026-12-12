@@ -65,9 +65,10 @@ button:focus-visible,.chip:focus-visible{outline:3px solid var(--band);outline-o
 ol{list-style:none;margin:0;padding:0}
 li{border-bottom:1px solid var(--line)}
 li label{display:grid;grid-template-columns:44px 56px minmax(0,1fr);align-items:start;gap:4px 14px;padding:14px 8px;cursor:pointer;border-radius:8px}
-li:not(.on):not(.now):not(.dnf) label:hover{background:var(--chip)}
-li.on,li.now,li.dnf{border-radius:8px}
-li.on label:hover,li.now label:hover,li.dnf label:hover{background:color-mix(in srgb,var(--ink) 4%,transparent)}
+li.g{border-radius:8px;transition:background-color .12s}
+@media(hover:hover){li.g:not(.on):not(.now):not(.dnf):hover{background-color:var(--chip)}li.g.on:hover,li.g.now:hover,li.g.dnf:hover{background-image:linear-gradient(color-mix(in srgb,var(--ink) 6%,transparent),color-mix(in srgb,var(--ink) 6%,transparent))}}
+li.g:not(.on):not(.now):not(.dnf):active{background-color:var(--chip)}
+li.g.on:active,li.g.now:active,li.g.dnf:active{background-image:linear-gradient(color-mix(in srgb,var(--ink) 6%,transparent),color-mix(in srgb,var(--ink) 6%,transparent))}
 li.on{background:var(--row)}
 li.flash label{animation:fl 1.2s}
 @keyframes fl{0%,40%{box-shadow:inset 0 0 0 3px var(--band)}100%{box-shadow:none}}
@@ -87,10 +88,11 @@ li.on .pl span{background:color-mix(in srgb,var(--hit) 30%,var(--bg))}
 .empty{padding:40px 8px;color:var(--mute);text-align:center}
 [hidden]{display:none!important}
 li.g{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 8px}
-.play,.skip,.dnf{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:14px;font-weight:500;min-height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:10px;background:transparent;color:var(--mute);cursor:pointer;white-space:nowrap}
-.play svg,.skip svg,.dnf svg{width:16px;height:16px;flex:none}
-.play:hover,.skip:hover,.dnf:hover{border-color:var(--mute);color:var(--ink)}
-.dnf[aria-pressed=true]{background:var(--mute);border-color:var(--mute);color:var(--bg)}
+.play,.skip,.btns .dnf{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:14px;font-weight:500;min-height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:10px;background:transparent;color:var(--mute);cursor:pointer;white-space:nowrap}
+.play svg,.skip svg,.btns .dnf svg{width:16px;height:16px;flex:none}
+.play:hover,.skip:hover,.btns .dnf:hover{border-color:var(--mute);color:var(--ink)}
+.btns .sm{display:none}
+.btns .dnf[aria-pressed=true]{background:var(--mute);border-color:var(--mute);color:var(--bg)}
 .skip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .play[aria-pressed=true]{background:var(--band);border-color:var(--band);color:#fff}
 .act{display:flex;flex-direction:column;align-items:flex-end;gap:4px;padding:8px 0}
@@ -135,7 +137,7 @@ li.out .cover img{filter:grayscale(1)}
 .tile.out::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent calc(50% - 1px),rgba(255,255,255,.75) 50%,transparent calc(50% + 1px))}
 footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 footer a{color:inherit}
-@media(max-width:600px){.count{text-align:left}.wall{grid-template-columns:repeat(auto-fill,minmax(30px,1fr));gap:4px}.tile{border-radius:3px}.cover{width:48px}li label{grid-template-columns:44px 48px minmax(0,1fr);gap:4px 10px}.seg{width:100%}.seg button{flex:1;padding:0 6px;font-size:14px}li label{padding:12px 4px}li.g{grid-template-columns:minmax(0,1fr)}.act{align-items:flex-start;margin-left:4px;padding:0 0 12px}.play,.skip,.notebtn{min-height:40px}.note{padding:0 4px 12px}}
+@media(max-width:600px){.count{text-align:left}.wall{grid-template-columns:repeat(auto-fill,minmax(30px,1fr));gap:4px}.tile{border-radius:3px}.cover{width:48px}li label{grid-template-columns:44px 48px minmax(0,1fr);gap:4px 10px}.seg{width:100%}.seg button{flex:1;padding:0 6px;font-size:14px}li label{padding:12px 4px}li.g{grid-template-columns:minmax(0,1fr)}.act{align-items:flex-start;margin-left:4px;padding:0 0 12px}.play,.skip,.notebtn,.btns .dnf{min-height:40px;padding:0 10px;gap:5px}.btns{gap:5px}.btns svg{display:none}.btns .lg{display:none}.btns .sm{display:inline}.note{padding:0 4px 12px}}
 @media(max-width:900px){.bar{position:static}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -316,7 +318,7 @@ const starIcon='<svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 
 const NOCOVER=new Set(["krillion","walk"]);
 const img=g=>NOCOVER.has(g.id)?"":`<img src="covers/${g.id}.jpg" alt="" loading="lazy" decoding="async">`;
 $("wall").innerHTML=games.map(g=>`<button type="button" class="tile" data-id="${g.id}" title="${esc(g.t)}" aria-label="${esc(g.t)}">${img(g)||`<span class="nc">${esc(g.t)}</span>`}</button>`).join("");
-$("list").innerHTML=games.map(g=>`<li class="g" id="g-${g.id}" data-id="${g.id}"><label><input type="checkbox" data-id="${g.id}"><span class="box">${tick}</span>${img(g)?`<span class="cover">${img(g)}</span>`:`<span class="cover nc">${esc(g.t)}</span>`}<span class="t"><span class="n">${g.i+1}</span>${esc(g.t)}</span><span class="pl">${g.p.map(p=>`<span>${esc(short[p]||p)}</span>`).join("")}</span><span class="meta">${esc(g.tags)} · picked by ${esc(g.by)}</span></label><div class="act"><div class="btns"><button type="button" class="play" data-id="${g.id}" aria-pressed="false" aria-label="Playing ${esc(g.t)}">${playIcon}Playing</button><button type="button" class="dnf" data-id="${g.id}" aria-pressed="false" aria-label="Didn't finish ${esc(g.t)}">${dnfIcon}Didn't finish</button><button type="button" class="notebtn" data-id="${g.id}" aria-expanded="false" aria-controls="n-${g.id}" aria-label="Note for ${esc(g.t)}">${penIcon}Note</button><button type="button" class="skip" data-id="${g.id}" aria-pressed="false" aria-label="Won't play ${esc(g.t)}">${ban}Won't play</button></div><div class="stars" role="group" aria-label="Rate ${esc(g.t)}">${[1,2,3,4,5].map(n=>`<button type="button" class="star" data-id="${g.id}" data-n="${n}" aria-label="${n} star${n>1?"s":""}" aria-pressed="false">${starIcon}</button>`).join("")}</div></div><div class="note" id="n-${g.id}" hidden><textarea id="nt-${g.id}" data-id="${g.id}" maxlength="${NOTEMAX}" rows="2" placeholder="Thoughts, where you left off, who recommended it…" aria-label="Note for ${esc(g.t)}"></textarea><small>Saves as you type.</small></div></li>`).join("")+'<li class="empty" id="empty" hidden>No games match these filters.</li>';
+$("list").innerHTML=games.map(g=>`<li class="g" id="g-${g.id}" data-id="${g.id}"><label><input type="checkbox" data-id="${g.id}"><span class="box">${tick}</span>${img(g)?`<span class="cover">${img(g)}</span>`:`<span class="cover nc">${esc(g.t)}</span>`}<span class="t"><span class="n">${g.i+1}</span>${esc(g.t)}</span><span class="pl">${g.p.map(p=>`<span>${esc(short[p]||p)}</span>`).join("")}</span><span class="meta">${esc(g.tags)} · picked by ${esc(g.by)}</span></label><div class="act"><div class="btns"><button type="button" class="play" data-id="${g.id}" aria-pressed="false" aria-label="Playing ${esc(g.t)}">${playIcon}Playing</button><button type="button" class="dnf" data-id="${g.id}" aria-pressed="false" aria-label="Didn't finish ${esc(g.t)}">${dnfIcon}<span class="lg">Didn't finish</span><span class="sm">DNF</span></button><button type="button" class="notebtn" data-id="${g.id}" aria-expanded="false" aria-controls="n-${g.id}" aria-label="Note for ${esc(g.t)}">${penIcon}Note</button><button type="button" class="skip" data-id="${g.id}" aria-pressed="false" aria-label="Won't play ${esc(g.t)}">${ban}<span class="lg">Won't play</span><span class="sm">Skip</span></button></div><div class="stars" role="group" aria-label="Rate ${esc(g.t)}">${[1,2,3,4,5].map(n=>`<button type="button" class="star" data-id="${g.id}" data-n="${n}" aria-label="${n} star${n>1?"s":""}" aria-pressed="false">${starIcon}</button>`).join("")}</div></div><div class="note" id="n-${g.id}" hidden><textarea id="nt-${g.id}" data-id="${g.id}" maxlength="${NOTEMAX}" rows="2" placeholder="Thoughts, where you left off, who recommended it…" aria-label="Note for ${esc(g.t)}"></textarea><small>Saves as you type.</small></div></li>`).join("")+'<li class="empty" id="empty" hidden>No games match these filters.</li>';
 
 function chips(){
   const tally=list=>{const k=list.filter(g=>stateOf(g.id)!=="skip"&&stateOf(g.id)!=="dnf");return `${k.filter(g=>stateOf(g.id)==="played").length}/${k.length}`};
