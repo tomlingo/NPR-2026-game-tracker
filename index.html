@@ -4,7 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Games of 2026 checklist</title>
-<meta name="claude:search" content="A personal checklist of 93 standout video, VR and tabletop games of 2026, with the platforms each one plays on. Mark games as playing, played, didn't finish or won't play, rate them out of five stars, keep a note on each, filter by platform or status, and search by title or genre. Each game shows its cover art, and a wall of covers at the top turns from grey to full colour as games get played, like a sticker album or backlog tracker.">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="icons/icon-16.png">
+<link rel="icon" type="image/png" sizes="180x180" href="icons/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#0d5c63" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a4a50" media="(prefers-color-scheme: dark)">
+<meta name="claude:search" content="A personal checklist of 93 standout video, VR and tabletop games of 2026, with the platforms each one plays on. Mark games as playing, played, didn't finish or won't play, rate them out of five stars, keep a note on each, filter by platform, platform exclusives or status, and search by title or genre. Each game shows its cover art, and a wall of covers at the top turns from grey to full colour as games get played, like a sticker album or backlog tracker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -14,7 +20,7 @@
    COLOUR deep teal band, white page, coral for played, white ring for playing, teal-ink text
    TYPE Archivo 800 for display, Archivo 400/500 for text
    LAYOUT title and count across the top, tile wall full width beneath; then controls and a one-column checklist; phone stacks the same */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1718);--ink:light-dark(#0f1c1d,#e9f3f2);--mute:light-dark(#536768,#9db3b2);--line:light-dark(#dde8e8,#223637);--band:light-dark(#0d5c63,#0a4a50);--hit:#ff8a66;--hitInk:#3a1307;--chip:light-dark(#eef5f5,#152a2b);--row:light-dark(#fff1ec,#33201a);--nowRow:light-dark(#e6f3f3,#11302f);--dnfRow:light-dark(#f2efe9,#252320);--subInk:#c9ecea}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1718);--ink:light-dark(#0f1c1d,#e9f3f2);--mute:light-dark(#536768,#9db3b2);--line:light-dark(#dde8e8,#223637);--band:light-dark(#0d5c63,#0a4a50);--hit:#ff8a66;--hitInk:#3a1307;--chip:light-dark(#eef5f5,#152a2b);--row:light-dark(#fff1ec,#33201a);--nowRow:light-dark(#e6f3f3,#11302f);--dnfRow:light-dark(#f2efe9,#252320);--subInk:#c9ecea;--exInk:light-dark(#0d5c63,#7fd3cc);--sOff:color-mix(in srgb,var(--ink) 9%,transparent);--sOffLine:color-mix(in srgb,var(--ink) 40%,transparent);--sEmb:light-dark(rgba(255,255,255,.75),rgba(0,0,0,.55))}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -52,10 +58,17 @@ h1{font-weight:800;font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacin
 .ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .search{flex:1 1 220px;font:inherit;font-size:16px;height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
 .search:focus{outline:none;border-color:var(--band)}
-.seg{display:flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
-.seg button{font:inherit;font-size:15px;height:41px;padding:0 14px;border:0;background:transparent;color:var(--ink);cursor:pointer;white-space:nowrap}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.plats{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 14px;margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 320px}
+.xsw{display:inline-flex;align-items:center;gap:10px;min-height:38px;padding:0 14px 0 6px;font:inherit;font-size:14px;font-weight:600;border:1.5px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);cursor:pointer;white-space:nowrap;transition:border-color .12s,background-color .12s}
+.xsw:hover{border-color:var(--mute)}
+.xsw .trk{position:relative;width:40px;height:24px;border-radius:999px;background:color-mix(in srgb,var(--ink) 18%,transparent);box-shadow:inset 0 1px 2px rgba(0,0,0,.2);transition:background-color .15s;flex:none}
+.xsw .trk::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .15s}
+.xsw[aria-checked=true]{border-color:var(--band);background:color-mix(in srgb,var(--band) 10%,var(--bg))}
+.xsw[aria-checked=true] .trk{background:var(--band)}
+.xsw[aria-checked=true] .trk::after{transform:translateX(16px)}
+.chip.zero{opacity:.45}
+li .pl span.exb{background:transparent;border:1.5px solid var(--exInk);color:var(--exInk);font-weight:700;padding:1px 7px}
 .chip{font:inherit;font-size:14px;min-height:38px;padding:0 12px;border:1.5px solid transparent;border-radius:999px;background:var(--chip);color:var(--ink);cursor:pointer;white-space:nowrap}
 .chip small{color:var(--mute);font-size:13px;margin-left:4px;font-variant-numeric:tabular-nums}
 .chip[aria-pressed=true]{background:var(--band);color:#fff}
@@ -108,10 +121,14 @@ li.g{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;ga
 .stars{display:flex}
 li:not(.on):not(.now):not(.dnf) .stars{display:none}
 .star{width:40px;height:40px;border:0;background:none;padding:0;cursor:pointer;color:var(--line);display:grid;place-items:center;border-radius:8px}
-.star svg{width:24px;height:24px}
-.star.lit{color:#f2a900}
-.stars:hover .star{color:#f2a900}
-.stars .star:hover~.star{color:var(--line)}
+.star svg{width:26px;height:26px;overflow:visible}
+.star path{fill:var(--sOff);stroke:var(--sOffLine);stroke-width:1.5;stroke-linejoin:round;transition:fill .12s,stroke .12s}
+.star svg{filter:drop-shadow(0 1px 0 var(--sEmb))}
+.star.lit path,.stars:hover .star path{fill:url(#starGold);stroke:#a86300}
+.star.lit svg,.stars:hover .star svg{filter:drop-shadow(0 1px 0 rgba(255,255,255,.35)) drop-shadow(0 1.5px 1.5px rgba(110,60,0,.4))}
+.stars .star:hover~.star path{fill:var(--sOff);stroke:var(--sOffLine)}
+.stars .star:hover~.star svg{filter:drop-shadow(0 1px 0 var(--sEmb))}
+.star:focus-visible{outline:3px solid var(--band);outline-offset:-2px}
 li.now{background:var(--nowRow)}
 li.dnf{background:var(--dnfRow)}
 li.dnf .cover img{filter:grayscale(.7)}
@@ -126,9 +143,32 @@ li.dnf .cover img{filter:grayscale(.7)}
 .nowp{margin:14px 0 0;color:var(--subInk);font-size:15px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .nowp button{font:inherit;font-size:15px;font-weight:500;color:#fff;background:rgba(255,255,255,.16);border:0;border-radius:999px;padding:0 12px;min-height:34px;cursor:pointer}
 .nowp button:hover{background:rgba(255,255,255,.28)}
-.sort{font:inherit;font-size:15px;height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:0 10px}
+.dd{position:relative;flex:0 0 auto}
+.dd>button{display:flex;align-items:center;gap:8px;width:100%;height:44px;padding:0 10px 0 14px;font:inherit;font-size:15px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);cursor:pointer;white-space:nowrap;transition:border-color .12s,background-color .12s}
+.dd>button:hover{border-color:var(--mute)}
+.dd>button:focus-visible{outline:3px solid var(--band);outline-offset:2px}
+.dd .k{color:var(--mute);font-size:13px;font-weight:500}
+.dd .v{font-weight:700;overflow:hidden;text-overflow:ellipsis}
+.dd .chev{width:18px;height:18px;flex:none;margin-left:auto;color:var(--mute);transition:transform .15s}
+.dd.open .chev{transform:rotate(180deg)}
+.dd.set>button{background:var(--band);border-color:var(--band);color:#fff}
+.dd.set .k,.dd.set .chev{color:var(--subInk)}
+.dd ul{position:absolute;top:calc(100% + 6px);left:0;min-width:max(100%,220px);z-index:5;margin:0;padding:6px;list-style:none;background:var(--bg);border:1.5px solid var(--line);border-radius:14px;box-shadow:0 14px 34px rgba(0,0,0,.18),0 2px 6px rgba(0,0,0,.08);animation:ddIn .14s ease-out}
+.dd ul:focus{outline:none}
+.dd.right ul{left:auto;right:0}
+@keyframes ddIn{from{opacity:0;transform:translateY(-6px)}}
+.dd .opt{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 10px;border:0;border-radius:9px;cursor:pointer;white-space:nowrap;font-size:15px}
+.dd .opt.hl{background:var(--chip)}
+.dd .opt[aria-selected=true]{font-weight:700}
+.dd .opt .n{margin-left:auto;padding-left:12px;color:var(--mute);font-size:13px;font-weight:500;font-variant-numeric:tabular-nums}
+.dd .opt .ck{width:16px;height:16px;flex:none;color:var(--band);visibility:hidden}
+.dd .opt .n+.ck{margin-left:4px}
+.dd .opt .ck{margin-left:auto}
+.dd .opt[aria-selected=true] .ck{visibility:visible}
+.dd .dot{width:12px;height:12px;border-radius:50%;flex:none;box-sizing:border-box}
+.dd .ico{width:16px;height:16px;flex:none;color:var(--mute)}
+.sort{cursor:pointer;font:inherit;font-size:15px;height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:0 10px}
 ol#list{display:flex;flex-direction:column}
-.seg{overflow-x:auto}
 li.out label{opacity:.5}
 li.out .t{text-decoration:line-through;text-decoration-thickness:2px}
 li.out .cover img{filter:grayscale(1)}
@@ -137,12 +177,13 @@ li.out .cover img{filter:grayscale(1)}
 .tile.out::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent calc(50% - 1px),rgba(255,255,255,.75) 50%,transparent calc(50% + 1px))}
 footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 footer a{color:inherit}
-@media(max-width:600px){.count{text-align:left}.wall{grid-template-columns:repeat(auto-fill,minmax(30px,1fr));gap:4px}.tile{border-radius:3px}.cover{width:48px}li label{grid-template-columns:44px 48px minmax(0,1fr);gap:4px 10px}.seg{width:100%}.seg button{flex:1;padding:0 6px;font-size:14px}li label{padding:12px 4px}li.g{grid-template-columns:minmax(0,1fr)}.act{align-items:flex-start;margin-left:4px;padding:0 0 12px}.play,.skip,.notebtn,.btns .dnf{min-height:40px;padding:0 10px;gap:5px}.btns{gap:5px}.btns svg{display:none}.btns .lg{display:none}.btns .sm{display:inline}.note{padding:0 4px 12px}}
-@media(max-width:900px){.bar{position:static}}
+@media(max-width:600px){.count{text-align:left}.wall{grid-template-columns:repeat(auto-fill,minmax(30px,1fr));gap:4px}.tile{border-radius:3px}.cover{width:48px}li label{grid-template-columns:44px 48px minmax(0,1fr);gap:4px 10px}.search{flex-basis:100%}.dd{flex:1 1 0;min-width:0}.dd .k{display:none}li label{padding:12px 4px}li.g{grid-template-columns:minmax(0,1fr)}.act{align-items:flex-start;margin-left:4px;padding:0 0 12px}.play,.skip,.notebtn,.btns .dnf{min-height:40px;padding:0 10px;gap:5px}.btns{gap:5px}.btns svg{display:none}.btns .lg{display:none}.btns .sm{display:inline}.note{padding:0 4px 12px}}
+@media(max-width:900px){.bar{position:relative}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="starGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe68f"/><stop offset=".5" stop-color="#f7b51b"/><stop offset="1" stop-color="#d98500"/></linearGradient></defs></svg>
 <header class="band">
   <div class="wrap">
     <div class="top">
@@ -162,17 +203,20 @@ footer a{color:inherit}
   <div class="wrap">
     <div class="ctl">
       <input class="search" id="q" type="search" placeholder="Search title, genre, staffer or notes" aria-label="Search games">
-      <div class="seg" role="group" aria-label="Played status">
-        <button type="button" data-s="all" aria-pressed="true">All</button>
-        <button type="button" data-s="now" aria-pressed="false">Playing</button>
-        <button type="button" data-s="todo" aria-pressed="false">Not played</button>
-        <button type="button" data-s="done" aria-pressed="false">Played</button>
-        <button type="button" data-s="dnf" aria-pressed="false">Didn't finish</button>
-        <button type="button" data-s="out" aria-pressed="false">Won't play</button>
-      </div>
+      <select class="sort" id="view" aria-label="Filter by status">
+        <option value="all">All games</option>
+        <option value="now">Playing</option>
+        <option value="todo">Not played</option>
+        <option value="done">Played</option>
+        <option value="dnf">Didn't finish</option>
+        <option value="out">Won't play</option>
+      </select>
       <select class="sort" id="sort" aria-label="Sort games"><option value="list">NPR order</option><option value="rating">Highest rated</option></select>
     </div>
-    <div class="chips" id="chips" role="group" aria-label="Platform"></div>
+    <div class="plats">
+      <button type="button" class="xsw" id="xonly" role="switch" aria-checked="false"><span class="trk" aria-hidden="true"></span>Exclusives only</button>
+      <div class="chips" id="chips" role="group" aria-label="Platform"></div>
+    </div>
   </div>
 </div>
 
@@ -289,6 +333,8 @@ const short=Object.fromEntries(PL);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const slug=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const games=G.map((g,i)=>({i,id:slug(g[0]),t:g[0],p:g[1].split(", "),tags:g[2],by:g[3]}));
+const fam=p=>/PlayStation/.test(p)?"PlayStation":/Nintendo/.test(p)?"Nintendo":/Xbox/.test(p)?"Xbox":p;
+for(const g of games){const f=new Set(g.p.map(fam));g.ex=f.size===1?[...f][0]:""}
 const ids=new Set(games.map(g=>g.id)),byId=Object.fromEntries(games.map(g=>[g.id,g]));
 const K={played:"games2026-played",skip:"games2026-skip",dnf:"games2026-dnf",playing:"games2026-playing",rate:"games2026-ratings",note:"games2026-notes"};
 let status=new Map(),rating=new Map(),notes=new Map();
@@ -305,7 +351,8 @@ function saveLocal(){try{
   localStorage.setItem(K.note,JSON.stringify(Object.fromEntries(notes)));
 }catch(e){}}
 const stateOf=id=>status.get(id)||"";
-let view="all",plat="",q="",sort="list";
+let view="all",plat="",q="",sort="list",xonly=false;
+const platOk=g=>(!plat||g.p.includes(plat))&&(!xonly||!!g.ex);
 let db=null,col=null,live=false;const pending=new Set();
 const $=id=>document.getElementById(id);
 const tick='<svg viewBox="0 0 24 24" fill="none" stroke="#3a1307" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
@@ -318,14 +365,56 @@ const starIcon='<svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 
 const NOCOVER=new Set(["krillion","walk"]);
 const img=g=>NOCOVER.has(g.id)?"":`<img src="covers/${g.id}.jpg" alt="" loading="lazy" decoding="async">`;
 $("wall").innerHTML=games.map(g=>`<button type="button" class="tile" data-id="${g.id}" title="${esc(g.t)}" aria-label="${esc(g.t)}">${img(g)||`<span class="nc">${esc(g.t)}</span>`}</button>`).join("");
-$("list").innerHTML=games.map(g=>`<li class="g" id="g-${g.id}" data-id="${g.id}"><label><input type="checkbox" data-id="${g.id}"><span class="box">${tick}</span>${img(g)?`<span class="cover">${img(g)}</span>`:`<span class="cover nc">${esc(g.t)}</span>`}<span class="t"><span class="n">${g.i+1}</span>${esc(g.t)}</span><span class="pl">${g.p.map(p=>`<span>${esc(short[p]||p)}</span>`).join("")}</span><span class="meta">${esc(g.tags)} · picked by ${esc(g.by)}</span></label><div class="act"><div class="btns"><button type="button" class="play" data-id="${g.id}" aria-pressed="false" aria-label="Playing ${esc(g.t)}">${playIcon}Playing</button><button type="button" class="dnf" data-id="${g.id}" aria-pressed="false" aria-label="Didn't finish ${esc(g.t)}">${dnfIcon}<span class="lg">Didn't finish</span><span class="sm">DNF</span></button><button type="button" class="notebtn" data-id="${g.id}" aria-expanded="false" aria-controls="n-${g.id}" aria-label="Note for ${esc(g.t)}">${penIcon}Note</button><button type="button" class="skip" data-id="${g.id}" aria-pressed="false" aria-label="Won't play ${esc(g.t)}">${ban}<span class="lg">Won't play</span><span class="sm">Skip</span></button></div><div class="stars" role="group" aria-label="Rate ${esc(g.t)}">${[1,2,3,4,5].map(n=>`<button type="button" class="star" data-id="${g.id}" data-n="${n}" aria-label="${n} star${n>1?"s":""}" aria-pressed="false">${starIcon}</button>`).join("")}</div></div><div class="note" id="n-${g.id}" hidden><textarea id="nt-${g.id}" data-id="${g.id}" maxlength="${NOTEMAX}" rows="2" placeholder="Thoughts, where you left off, who recommended it…" aria-label="Note for ${esc(g.t)}"></textarea><small>Saves as you type.</small></div></li>`).join("")+'<li class="empty" id="empty" hidden>No games match these filters.</li>';
+$("list").innerHTML=games.map(g=>`<li class="g" id="g-${g.id}" data-id="${g.id}"><label><input type="checkbox" data-id="${g.id}"><span class="box">${tick}</span>${img(g)?`<span class="cover">${img(g)}</span>`:`<span class="cover nc">${esc(g.t)}</span>`}<span class="t"><span class="n">${g.i+1}</span>${esc(g.t)}</span><span class="pl">${g.p.map(p=>`<span>${esc(short[p]||p)}</span>`).join("")}${g.ex?`<span class="exb" title="Only on ${esc(g.ex)}">Exclusive</span>`:""}</span><span class="meta">${esc(g.tags)} · picked by ${esc(g.by)}</span></label><div class="act"><div class="btns"><button type="button" class="play" data-id="${g.id}" aria-pressed="false" aria-label="Playing ${esc(g.t)}">${playIcon}Playing</button><button type="button" class="dnf" data-id="${g.id}" aria-pressed="false" aria-label="Didn't finish ${esc(g.t)}">${dnfIcon}<span class="lg">Didn't finish</span><span class="sm">DNF</span></button><button type="button" class="notebtn" data-id="${g.id}" aria-expanded="false" aria-controls="n-${g.id}" aria-label="Note for ${esc(g.t)}">${penIcon}Note</button><button type="button" class="skip" data-id="${g.id}" aria-pressed="false" aria-label="Won't play ${esc(g.t)}">${ban}<span class="lg">Won't play</span><span class="sm">Skip</span></button></div><div class="stars" role="group" aria-label="Rate ${esc(g.t)}">${[1,2,3,4,5].map(n=>`<button type="button" class="star" data-id="${g.id}" data-n="${n}" aria-label="${n} star${n>1?"s":""}" aria-pressed="false">${starIcon}</button>`).join("")}</div></div><div class="note" id="n-${g.id}" hidden><textarea id="nt-${g.id}" data-id="${g.id}" maxlength="${NOTEMAX}" rows="2" placeholder="Thoughts, where you left off, who recommended it…" aria-label="Note for ${esc(g.t)}"></textarea><small>Saves as you type.</small></div></li>`).join("")+'<li class="empty" id="empty" hidden>No games match these filters.</li>';
+
+const chev='<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+const ckIcon='<svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
+const DOT={all:"background:conic-gradient(var(--hit) 0 25%,var(--band) 0 50%,var(--mute) 0 75%,var(--line) 0)",now:"background:var(--band)",todo:"border:2px solid var(--mute)",done:"background:var(--hit)",dnf:"background:var(--mute)",out:"background:var(--ink)"};
+const SORTICO={list:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 6h10M10 12h10M10 18h10"/><path d="M4 5.5h1.5V9M4 9h3" stroke-width="1.8"/></svg>',rating:'<svg class="ico" viewBox="0 0 24 24" style="color:#f2a900"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" fill="currentColor"/></svg>'};
+function makeDrop(sel,label,decor,opts={}){
+  const id=sel.id,o=[...sel.options],wrap=document.createElement("div");
+  wrap.className="dd"+(opts.right?" right":"");
+  wrap.innerHTML=`<button type="button" id="${id}-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="${esc(sel.getAttribute("aria-label"))}"><span class="k">${esc(label)}</span><span class="v"></span>${chev}</button><ul role="listbox" id="${id}-list" tabindex="-1" aria-label="${esc(sel.getAttribute("aria-label"))}" hidden>${o.map((x,i)=>`<li class="opt" role="option" id="${id}-o${i}" data-v="${esc(x.value)}" aria-selected="false">${decor(x.value)}<span>${esc(x.text)}</span>${opts.counts?'<span class="n"></span>':""}${ckIcon}</li>`).join("")}</ul>`;
+  sel.hidden=true;sel.after(wrap);
+  const btn=wrap.querySelector("button"),list=wrap.querySelector("ul"),items=[...list.children];let hi=0;
+  const light=i=>{hi=(i+items.length)%items.length;items.forEach((x,k)=>x.classList.toggle("hl",k===hi));list.setAttribute("aria-activedescendant",items[hi].id);items[hi].scrollIntoView({block:"nearest"})};
+  const isOpen=()=>!list.hidden;
+  const open=()=>{list.hidden=false;wrap.classList.add("open");btn.setAttribute("aria-expanded","true");light(Math.max(0,sel.selectedIndex));list.focus()};
+  const close=(focus)=>{if(!isOpen())return;list.hidden=true;wrap.classList.remove("open");btn.setAttribute("aria-expanded","false");if(focus)btn.focus()};
+  const choose=i=>{const v=items[i].dataset.v;close(true);if(sel.value!==v){sel.value=v;sel.dispatchEvent(new Event("change",{bubbles:true}))}sync()};
+  const sync=()=>{const i=Math.max(0,sel.selectedIndex);wrap.querySelector(".v").textContent=o[i].text;items.forEach((x,k)=>x.setAttribute("aria-selected",k===i));if(opts.flag)wrap.classList.toggle("set",i>0)};
+  btn.addEventListener("click",()=>isOpen()?close(true):open());
+  btn.addEventListener("keydown",e=>{if(["ArrowDown","ArrowUp"].includes(e.key)){e.preventDefault();open();if(e.key==="ArrowUp")light(hi-1)}});
+  list.addEventListener("keydown",e=>{
+    const k=e.key;
+    if(k==="ArrowDown"){e.preventDefault();light(hi+1)}
+    else if(k==="ArrowUp"){e.preventDefault();light(hi-1)}
+    else if(k==="Home"){e.preventDefault();light(0)}
+    else if(k==="End"){e.preventDefault();light(items.length-1)}
+    else if(k==="Enter"||k===" "){e.preventDefault();choose(hi)}
+    else if(k==="Escape"){e.preventDefault();close(true)}
+    else if(k==="Tab")close(false);
+    else if(k.length===1&&/\S/.test(k)){const j=items.findIndex((x,n)=>n>hi&&x.textContent.trim().toLowerCase().startsWith(k.toLowerCase()));const j2=j>=0?j:items.findIndex(x=>x.textContent.trim().toLowerCase().startsWith(k.toLowerCase()));if(j2>=0)light(j2)}
+  });
+  list.addEventListener("pointermove",e=>{const it=e.target.closest(".opt");if(it)light(items.indexOf(it))});
+  list.addEventListener("click",e=>{const it=e.target.closest(".opt");if(it)choose(items.indexOf(it))});
+  document.addEventListener("pointerdown",e=>{if(isOpen()&&!wrap.contains(e.target))close(false)});
+  list.addEventListener("focusout",e=>{if(isOpen()&&!wrap.contains(e.relatedTarget))close(false)});
+  sync();
+  return {sync,counts:m=>items.forEach(x=>{const n=x.querySelector(".n");if(n)n.textContent=m[x.dataset.v]??""})};
+}
+const viewDrop=makeDrop($("view"),"Status",v=>`<span class="dot" style="${DOT[v]}"></span>`,{flag:true,counts:true});
+const sortDrop=makeDrop($("sort"),"Sort",v=>SORTICO[v]||"",{right:true});
 
 function chips(){
   const tally=list=>{const k=list.filter(g=>stateOf(g.id)!=="skip"&&stateOf(g.id)!=="dnf");return `${k.filter(g=>stateOf(g.id)==="played").length}/${k.length}`};
-  const all=`<button type="button" class="chip" data-p="" aria-pressed="${plat===""}">All platforms <small>${tally(games)}</small></button>`;
-  $("chips").innerHTML=all+PL.map(([p,s])=>`<button type="button" class="chip" data-p="${esc(p)}" aria-pressed="${plat===p}">${esc(s)} <small>${tally(games.filter(g=>g.p.includes(p)))}</small></button>`).join("");
+  const pool=xonly?games.filter(g=>g.ex):games;
+  const all=`<button type="button" class="chip" data-p="" aria-pressed="${plat===""}">${xonly?"All exclusives":"All platforms"} <small>${tally(pool)}</small></button>`;
+  $("chips").innerHTML=all+PL.map(([p,s])=>{const l=pool.filter(g=>g.p.includes(p));return `<button type="button" class="chip${l.length?"":" zero"}" data-p="${esc(p)}" aria-pressed="${plat===p}">${esc(s)} <small>${tally(l)}</small></button>`}).join("");
+  $("xonly").setAttribute("aria-checked",xonly);
 }
 function render(){
+  {const c={all:games.length,now:0,todo:0,done:0,dnf:0,out:0},M={playing:"now",played:"done",dnf:"dnf",skip:"out"};for(const g of games)c[M[stateOf(g.id)]||"todo"]++;viewDrop.counts(c);viewDrop.sync();sortDrop.sync()}
   const vals=[...status.values()],cnt=s=>vals.filter(v=>v===s).length;
   const n=cnt("played"),x=cnt("skip"),d=cnt("dnf"),p=cnt("playing"),goal=games.length-x-d;
   $("cnt").textContent=`${n} / ${goal}`;
@@ -351,7 +440,7 @@ function render(){
     if(document.activeElement!==ta&&ta.value!==nt)ta.value=nt;
     const nb=li.querySelector(".notebtn");nb.setAttribute("aria-expanded",open);nb.classList.toggle("has",!!nt);
     const want=view==="all"||(view==="now"&&s==="playing")||(view==="done"&&s==="played")||(view==="todo"&&s==="")||(view==="out"&&s==="skip")||(view==="dnf"&&s==="dnf");
-    const vis=want&&(!plat||g.p.includes(plat))&&(!qq||(g.t+" "+g.tags+" "+g.by+" "+nt).toLowerCase().includes(qq));
+    const vis=want&&platOk(g)&&(!qq||(g.t+" "+g.tags+" "+g.by+" "+nt).toLowerCase().includes(qq));
     li.hidden=!vis;if(vis)shown++;
   }
   $("empty").style.order="99999";
@@ -387,8 +476,8 @@ function editNote(id,text){
   noteTimers.set(id,setTimeout(()=>flushNote(id),800));
 }
 function jump(id){
-  view="all";plat="";q="";$("q").value="";
-  for(const b of document.querySelectorAll(".seg button"))b.setAttribute("aria-pressed",b.dataset.s==="all");
+  view="all";plat="";q="";xonly=false;$("q").value="";
+  $("view").value="all";
   render();
   const li=$("g-"+id);li.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
   li.classList.remove("flash");void li.offsetWidth;li.classList.add("flash");
@@ -412,8 +501,9 @@ $("list").addEventListener("focusout",e=>{const t=e.target;if(!t.matches("textar
 window.addEventListener("pagehide",()=>{for(const id of [...dirty])flushNote(id)});
 $("wall").addEventListener("click",e=>{const t=e.target.closest(".tile");if(t)jump(t.dataset.id)});
 $("nowp").addEventListener("click",e=>{const b=e.target.closest("button");if(b)jump(b.dataset.id)});
+$("xonly").addEventListener("click",()=>{xonly=!xonly;render()});
 $("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;plat=b.dataset.p;render()});
-document.querySelector(".seg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;view=b.dataset.s;for(const x of document.querySelectorAll(".seg button"))x.setAttribute("aria-pressed",x===b);render()});
+$("view").addEventListener("change",e=>{view=e.target.value;render()});
 $("q").addEventListener("input",e=>{q=e.target.value;render()});
 $("sort").addEventListener("change",e=>{sort=e.target.value;render()});
 
