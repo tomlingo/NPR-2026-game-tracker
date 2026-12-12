@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Games of 2026 checklist</title>
-<meta name="claude:search" content="A personal checklist of 93 standout video, VR and tabletop games of 2026, with the platforms each one plays on. Mark games as playing, played or won't play, rate them out of five stars, keep a note on each, filter by platform or status, and search by title or genre. Each game shows its cover art, and a wall of covers at the top turns from grey to full colour as games get played, like a sticker album or backlog tracker.">
+<meta name="claude:search" content="A personal checklist of 93 standout video, VR and tabletop games of 2026, with the platforms each one plays on. Mark games as playing, played, didn't finish or won't play, rate them out of five stars, keep a note on each, filter by platform or status, and search by title or genre. Each game shows its cover art, and a wall of covers at the top turns from grey to full colour as games get played, like a sticker album or backlog tracker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -14,7 +14,7 @@
    COLOUR deep teal band, white page, coral for played, white ring for playing, teal-ink text
    TYPE Archivo 800 for display, Archivo 400/500 for text
    LAYOUT title and count across the top, tile wall full width beneath; then controls and a one-column checklist; phone stacks the same */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1718);--ink:light-dark(#0f1c1d,#e9f3f2);--mute:light-dark(#536768,#9db3b2);--line:light-dark(#dde8e8,#223637);--band:light-dark(#0d5c63,#0a4a50);--hit:#ff8a66;--hitInk:#3a1307;--chip:light-dark(#eef5f5,#152a2b);--row:light-dark(#fff1ec,#33201a);--nowRow:light-dark(#e6f3f3,#11302f);--subInk:#c9ecea}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1718);--ink:light-dark(#0f1c1d,#e9f3f2);--mute:light-dark(#536768,#9db3b2);--line:light-dark(#dde8e8,#223637);--band:light-dark(#0d5c63,#0a4a50);--hit:#ff8a66;--hitInk:#3a1307;--chip:light-dark(#eef5f5,#152a2b);--row:light-dark(#fff1ec,#33201a);--nowRow:light-dark(#e6f3f3,#11302f);--dnfRow:light-dark(#f2efe9,#252320);--subInk:#c9ecea}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -65,9 +65,9 @@ button:focus-visible,.chip:focus-visible{outline:3px solid var(--band);outline-o
 ol{list-style:none;margin:0;padding:0}
 li{border-bottom:1px solid var(--line)}
 li label{display:grid;grid-template-columns:44px 56px minmax(0,1fr);align-items:start;gap:4px 14px;padding:14px 8px;cursor:pointer;border-radius:8px}
-li:not(.on):not(.now) label:hover{background:var(--chip)}
-li.on,li.now{border-radius:8px}
-li.on label:hover,li.now label:hover{background:color-mix(in srgb,var(--ink) 4%,transparent)}
+li:not(.on):not(.now):not(.dnf) label:hover{background:var(--chip)}
+li.on,li.now,li.dnf{border-radius:8px}
+li.on label:hover,li.now label:hover,li.dnf label:hover{background:color-mix(in srgb,var(--ink) 4%,transparent)}
 li.on{background:var(--row)}
 li.flash label{animation:fl 1.2s}
 @keyframes fl{0%,40%{box-shadow:inset 0 0 0 3px var(--band)}100%{box-shadow:none}}
@@ -87,9 +87,10 @@ li.on .pl span{background:color-mix(in srgb,var(--hit) 30%,var(--bg))}
 .empty{padding:40px 8px;color:var(--mute);text-align:center}
 [hidden]{display:none!important}
 li.g{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 8px}
-.play,.skip{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:14px;font-weight:500;min-height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:10px;background:transparent;color:var(--mute);cursor:pointer;white-space:nowrap}
-.play svg,.skip svg{width:16px;height:16px;flex:none}
-.play:hover,.skip:hover{border-color:var(--mute);color:var(--ink)}
+.play,.skip,.dnf{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:14px;font-weight:500;min-height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:10px;background:transparent;color:var(--mute);cursor:pointer;white-space:nowrap}
+.play svg,.skip svg,.dnf svg{width:16px;height:16px;flex:none}
+.play:hover,.skip:hover,.dnf:hover{border-color:var(--mute);color:var(--ink)}
+.dnf[aria-pressed=true]{background:var(--mute);border-color:var(--mute);color:var(--bg)}
 .skip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .play[aria-pressed=true]{background:var(--band);border-color:var(--band);color:#fff}
 .act{display:flex;flex-direction:column;align-items:flex-end;gap:4px;padding:8px 0}
@@ -103,13 +104,19 @@ li.g{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;ga
 .note textarea:focus{outline:none;border-color:var(--band)}
 .note small{display:block;margin-top:4px;font-size:13px;color:var(--mute)}
 .stars{display:flex}
-li:not(.on):not(.now) .stars{display:none}
+li:not(.on):not(.now):not(.dnf) .stars{display:none}
 .star{width:40px;height:40px;border:0;background:none;padding:0;cursor:pointer;color:var(--line);display:grid;place-items:center;border-radius:8px}
 .star svg{width:24px;height:24px}
 .star.lit{color:#f2a900}
 .stars:hover .star{color:#f2a900}
 .stars .star:hover~.star{color:var(--line)}
 li.now{background:var(--nowRow)}
+li.dnf{background:var(--dnfRow)}
+li.dnf .cover img{filter:grayscale(.7)}
+.tile.dnf img{filter:grayscale(.6);opacity:.75}
+.tile.dnf .nc{opacity:.7}
+.tile.dnf{box-shadow:0 0 0 2px rgba(255,255,255,.55)}
+.tile.dnf::after{content:"";position:absolute;right:3px;bottom:3px;width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.85) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12h12' stroke='%230d5c63' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") center/10px no-repeat}
 .tile.now{box-shadow:0 0 0 3px #fff}
 .tile.now img{filter:none;opacity:1}
 .tile.now .nc{background:#fff;color:var(--band);opacity:1}
@@ -139,7 +146,7 @@ footer a{color:inherit}
     <div class="top">
       <div>
         <h1>Games of 2026: my checklist</h1>
-        <p class="sub">The 93 picks from <a href="https://www.npr.org/2026/12/09/nx-s1-6047514/best-games-2026-npr-gta-zelda" target="_blank" rel="noopener">NPR staff's best games of 2026</a>, with where each one plays. Mark what you're playing, tick it when you're done and give it stars, or mark it won't play to take it off your list.</p>
+        <p class="sub">The 93 picks from <a href="https://www.npr.org/2026/12/09/nx-s1-6047514/best-games-2026-npr-gta-zelda" target="_blank" rel="noopener">NPR staff's best games of 2026</a>, with where each one plays. Mark what you're playing, tick it when you're done and give it stars, mark the ones you didn't finish, or mark it won't play to take it off your list.</p>
       </div>
       <div class="count"><b id="cnt">0 / 93</b><span id="pct">played</span></div>
     </div>
@@ -158,6 +165,7 @@ footer a{color:inherit}
         <button type="button" data-s="now" aria-pressed="false">Playing</button>
         <button type="button" data-s="todo" aria-pressed="false">Not played</button>
         <button type="button" data-s="done" aria-pressed="false">Played</button>
+        <button type="button" data-s="dnf" aria-pressed="false">Didn't finish</button>
         <button type="button" data-s="out" aria-pressed="false">Won't play</button>
       </div>
       <select class="sort" id="sort" aria-label="Sort games"><option value="list">NPR order</option><option value="rating">Highest rated</option></select>
@@ -280,17 +288,17 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const slug=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const games=G.map((g,i)=>({i,id:slug(g[0]),t:g[0],p:g[1].split(", "),tags:g[2],by:g[3]}));
 const ids=new Set(games.map(g=>g.id)),byId=Object.fromEntries(games.map(g=>[g.id,g]));
-const K={played:"games2026-played",skip:"games2026-skip",playing:"games2026-playing",rate:"games2026-ratings",note:"games2026-notes"};
+const K={played:"games2026-played",skip:"games2026-skip",dnf:"games2026-dnf",playing:"games2026-playing",rate:"games2026-ratings",note:"games2026-notes"};
 let status=new Map(),rating=new Map(),notes=new Map();
 const opened=new Set(),dirty=new Set(),noteTimers=new Map(),NOTEMAX=2000;
 try{
-  for(const s of ["played","skip","playing"])for(const id of JSON.parse(localStorage.getItem(K[s])||"[]"))if(ids.has(id)&&!status.has(id))status.set(id,s);
+  for(const s of ["played","skip","playing","dnf"])for(const id of JSON.parse(localStorage.getItem(K[s])||"[]"))if(ids.has(id)&&!status.has(id))status.set(id,s);
   for(const [id,r] of Object.entries(JSON.parse(localStorage.getItem(K.rate)||"{}")))if(ids.has(id)&&r>=1&&r<=5)rating.set(id,+r);
   for(const [id,t] of Object.entries(JSON.parse(localStorage.getItem(K.note)||"{}")))if(ids.has(id)&&typeof t==="string"&&t.trim())notes.set(id,t.slice(0,NOTEMAX));
 }catch(e){}
 function saveLocal(){try{
   const by=s=>[...status].filter(([,v])=>v===s).map(([id])=>id);
-  for(const s of ["played","skip","playing"])localStorage.setItem(K[s],JSON.stringify(by(s)));
+  for(const s of ["played","skip","playing","dnf"])localStorage.setItem(K[s],JSON.stringify(by(s)));
   localStorage.setItem(K.rate,JSON.stringify(Object.fromEntries(rating)));
   localStorage.setItem(K.note,JSON.stringify(Object.fromEntries(notes)));
 }catch(e){}}
@@ -301,44 +309,46 @@ const $=id=>document.getElementById(id);
 const tick='<svg viewBox="0 0 24 24" fill="none" stroke="#3a1307" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
 const ban='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>';
 const playIcon='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
+const dnfIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 18L18 6"/><path d="M15 18h4"/><circle cx="7" cy="7" r="1.5" fill="currentColor"/></svg>';
 const penIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>';
 const starIcon='<svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" fill="currentColor"/></svg>';
 
 const NOCOVER=new Set(["krillion","walk"]);
 const img=g=>NOCOVER.has(g.id)?"":`<img src="covers/${g.id}.jpg" alt="" loading="lazy" decoding="async">`;
 $("wall").innerHTML=games.map(g=>`<button type="button" class="tile" data-id="${g.id}" title="${esc(g.t)}" aria-label="${esc(g.t)}">${img(g)||`<span class="nc">${esc(g.t)}</span>`}</button>`).join("");
-$("list").innerHTML=games.map(g=>`<li class="g" id="g-${g.id}" data-id="${g.id}"><label><input type="checkbox" data-id="${g.id}"><span class="box">${tick}</span>${img(g)?`<span class="cover">${img(g)}</span>`:`<span class="cover nc">${esc(g.t)}</span>`}<span class="t"><span class="n">${g.i+1}</span>${esc(g.t)}</span><span class="pl">${g.p.map(p=>`<span>${esc(short[p]||p)}</span>`).join("")}</span><span class="meta">${esc(g.tags)} · picked by ${esc(g.by)}</span></label><div class="act"><div class="btns"><button type="button" class="play" data-id="${g.id}" aria-pressed="false" aria-label="Playing ${esc(g.t)}">${playIcon}Playing</button><button type="button" class="notebtn" data-id="${g.id}" aria-expanded="false" aria-controls="n-${g.id}" aria-label="Note for ${esc(g.t)}">${penIcon}Note</button><button type="button" class="skip" data-id="${g.id}" aria-pressed="false" aria-label="Won't play ${esc(g.t)}">${ban}Won't play</button></div><div class="stars" role="group" aria-label="Rate ${esc(g.t)}">${[1,2,3,4,5].map(n=>`<button type="button" class="star" data-id="${g.id}" data-n="${n}" aria-label="${n} star${n>1?"s":""}" aria-pressed="false">${starIcon}</button>`).join("")}</div></div><div class="note" id="n-${g.id}" hidden><textarea id="nt-${g.id}" data-id="${g.id}" maxlength="${NOTEMAX}" rows="2" placeholder="Thoughts, where you left off, who recommended it…" aria-label="Note for ${esc(g.t)}"></textarea><small>Saves as you type.</small></div></li>`).join("")+'<li class="empty" id="empty" hidden>No games match these filters.</li>';
+$("list").innerHTML=games.map(g=>`<li class="g" id="g-${g.id}" data-id="${g.id}"><label><input type="checkbox" data-id="${g.id}"><span class="box">${tick}</span>${img(g)?`<span class="cover">${img(g)}</span>`:`<span class="cover nc">${esc(g.t)}</span>`}<span class="t"><span class="n">${g.i+1}</span>${esc(g.t)}</span><span class="pl">${g.p.map(p=>`<span>${esc(short[p]||p)}</span>`).join("")}</span><span class="meta">${esc(g.tags)} · picked by ${esc(g.by)}</span></label><div class="act"><div class="btns"><button type="button" class="play" data-id="${g.id}" aria-pressed="false" aria-label="Playing ${esc(g.t)}">${playIcon}Playing</button><button type="button" class="dnf" data-id="${g.id}" aria-pressed="false" aria-label="Didn't finish ${esc(g.t)}">${dnfIcon}Didn't finish</button><button type="button" class="notebtn" data-id="${g.id}" aria-expanded="false" aria-controls="n-${g.id}" aria-label="Note for ${esc(g.t)}">${penIcon}Note</button><button type="button" class="skip" data-id="${g.id}" aria-pressed="false" aria-label="Won't play ${esc(g.t)}">${ban}Won't play</button></div><div class="stars" role="group" aria-label="Rate ${esc(g.t)}">${[1,2,3,4,5].map(n=>`<button type="button" class="star" data-id="${g.id}" data-n="${n}" aria-label="${n} star${n>1?"s":""}" aria-pressed="false">${starIcon}</button>`).join("")}</div></div><div class="note" id="n-${g.id}" hidden><textarea id="nt-${g.id}" data-id="${g.id}" maxlength="${NOTEMAX}" rows="2" placeholder="Thoughts, where you left off, who recommended it…" aria-label="Note for ${esc(g.t)}"></textarea><small>Saves as you type.</small></div></li>`).join("")+'<li class="empty" id="empty" hidden>No games match these filters.</li>';
 
 function chips(){
-  const tally=list=>{const k=list.filter(g=>stateOf(g.id)!=="skip");return `${k.filter(g=>stateOf(g.id)==="played").length}/${k.length}`};
+  const tally=list=>{const k=list.filter(g=>stateOf(g.id)!=="skip"&&stateOf(g.id)!=="dnf");return `${k.filter(g=>stateOf(g.id)==="played").length}/${k.length}`};
   const all=`<button type="button" class="chip" data-p="" aria-pressed="${plat===""}">All platforms <small>${tally(games)}</small></button>`;
   $("chips").innerHTML=all+PL.map(([p,s])=>`<button type="button" class="chip" data-p="${esc(p)}" aria-pressed="${plat===p}">${esc(s)} <small>${tally(games.filter(g=>g.p.includes(p)))}</small></button>`).join("");
 }
 function render(){
   const vals=[...status.values()],cnt=s=>vals.filter(v=>v===s).length;
-  const n=cnt("played"),x=cnt("skip"),p=cnt("playing"),goal=games.length-x;
+  const n=cnt("played"),x=cnt("skip"),d=cnt("dnf"),p=cnt("playing"),goal=games.length-x-d;
   $("cnt").textContent=`${n} / ${goal}`;
   const pc=goal?Math.round(n/goal*100):100;
-  $("pct").textContent=(goal&&n===goal?"all played":`played · ${pc}%`)+(x?` · ${x} won't play`:"");
+  $("pct").textContent=(goal&&n===goal?"all played":`played · ${pc}%`)+(d?` · ${d} didn't finish`:"")+(x?` · ${x} won't play`:"");
   $("meter").style.width=(goal?n/goal*100:100)+"%";
   const now=games.filter(g=>stateOf(g.id)==="playing");
   $("nowp").hidden=!now.length;
   $("nowp").innerHTML=now.length?`<span>Playing now:</span>`+now.map(g=>`<button type="button" data-id="${g.id}">${esc(g.t)}</button>`).join(""):"";
-  for(const t of $("wall").children){const s=stateOf(t.dataset.id);t.classList.toggle("on",s==="played");t.classList.toggle("now",s==="playing");t.classList.toggle("out",s==="skip")}
+  for(const t of $("wall").children){const s=stateOf(t.dataset.id);t.classList.toggle("on",s==="played");t.classList.toggle("now",s==="playing");t.classList.toggle("out",s==="skip");t.classList.toggle("dnf",s==="dnf")}
   const qq=q.trim().toLowerCase();let shown=0;
   for(const g of games){
     const li=$("g-"+g.id),s=stateOf(g.id),r=rating.get(g.id)||0;
-    li.classList.toggle("on",s==="played");li.classList.toggle("now",s==="playing");li.classList.toggle("out",s==="skip");
+    li.classList.toggle("on",s==="played");li.classList.toggle("now",s==="playing");li.classList.toggle("out",s==="skip");li.classList.toggle("dnf",s==="dnf");
     li.querySelector("input").checked=s==="played";
     li.querySelector(".play").setAttribute("aria-pressed",s==="playing");
     li.querySelector(".skip").setAttribute("aria-pressed",s==="skip");
+    li.querySelector(".dnf").setAttribute("aria-pressed",s==="dnf");
     for(const b of li.querySelectorAll(".star")){const k=+b.dataset.n;b.classList.toggle("lit",k<=r);b.setAttribute("aria-pressed",k===r)}
     li.style.order=sort==="rating"?String((5-r)*1000+g.i):String(g.i);
     const nt=notes.get(g.id)||"",ta=$("nt-"+g.id),open=opened.has(g.id);
     $("n-"+g.id).hidden=!open;
     if(document.activeElement!==ta&&ta.value!==nt)ta.value=nt;
     const nb=li.querySelector(".notebtn");nb.setAttribute("aria-expanded",open);nb.classList.toggle("has",!!nt);
-    const want=view==="all"||(view==="now"&&s==="playing")||(view==="done"&&s==="played")||(view==="todo"&&s==="")||(view==="out"&&s==="skip");
+    const want=view==="all"||(view==="now"&&s==="playing")||(view==="done"&&s==="played")||(view==="todo"&&s==="")||(view==="out"&&s==="skip")||(view==="dnf"&&s==="dnf");
     const vis=want&&(!plat||g.p.includes(plat))&&(!qq||(g.t+" "+g.tags+" "+g.by+" "+nt).toLowerCase().includes(qq));
     li.hidden=!vis;if(vis)shown++;
   }
@@ -387,6 +397,7 @@ $("list").addEventListener("change",e=>{const c=e.target;if(c.matches("input[typ
 $("list").addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;const id=b.dataset.id;
   if(b.classList.contains("skip"))setState(id,stateOf(id)==="skip"?"":"skip");
+  else if(b.classList.contains("dnf"))setState(id,stateOf(id)==="dnf"?"":"dnf");
   else if(b.classList.contains("play"))setState(id,stateOf(id)==="playing"?"":"playing");
   else if(b.classList.contains("star"))setRating(id,+b.dataset.n);
   else if(b.classList.contains("notebtn")){
@@ -424,7 +435,7 @@ const timer=setTimeout(()=>{if(!live)$("status").textContent="Saved in this brow
         if(!d.exists||!ids.has(d.id))continue;
         const v=d.data();
         const s=typeof v.status==="string"?v.status:(v.played?"played":v.skip?"skip":"");
-        if(s==="played"||s==="skip"||s==="playing")s2.set(d.id,s);
+        if(s==="played"||s==="skip"||s==="playing"||s==="dnf")s2.set(d.id,s);
         if(v.rating>=1&&v.rating<=5)r2.set(d.id,+v.rating);
         if(typeof v.note==="string"&&v.note.trim())n2.set(d.id,v.note.slice(0,NOTEMAX));
       }
