@@ -10,11 +10,11 @@
 <style>
 /* VOICE everyday hobby tracker, upbeat but tidy
    IDEA a collector's sticker album: a wall of empty slots you fill as you play
-   PICTURE 93 cover tiles on a cobalt band, grey until played, full colour and ringed yellow once played, the count large beside the title
-   COLOUR cobalt band, white page, signal yellow for played, ink text
+   PICTURE 93 cover tiles on a deep teal band, grey until played, full colour and ringed coral once played, the count large beside the title
+   COLOUR deep teal band, white page, coral for played, white ring for playing, teal-ink text
    TYPE Archivo 800 for display, Archivo 400/500 for text
    LAYOUT title and count across the top, tile wall full width beneath; then controls and a one-column checklist; phone stacks the same */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1020);--ink:light-dark(#11131f,#eef0ff);--mute:light-dark(#5a5f78,#a3a8c8);--line:light-dark(#e3e5ef,#262a45);--band:light-dark(#2433e6,#1a24a8);--hit:#ffd23f;--hitInk:#1b1600;--chip:light-dark(#f1f2f8,#1b1e36);--row:light-dark(#fffbe6,#2a2610)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1718);--ink:light-dark(#0f1c1d,#e9f3f2);--mute:light-dark(#536768,#9db3b2);--line:light-dark(#dde8e8,#223637);--band:light-dark(#0d5c63,#0a4a50);--hit:#ff8a66;--hitInk:#3a1307;--chip:light-dark(#eef5f5,#152a2b);--row:light-dark(#fff1ec,#33201a);--nowRow:light-dark(#e6f3f3,#11302f);--subInk:#c9ecea}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -25,13 +25,13 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system
 header{background:var(--band);color:#fff}
 .top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 32px;margin-bottom:22px}
 h1{font-weight:800;font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
-.sub{margin:8px 0 0;color:#dfe3ff;font-size:16px;max-width:60ch}
+.sub{margin:8px 0 0;color:var(--subInk);font-size:16px;max-width:60ch}
 .sub a{color:#fff;font-weight:700;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
 .sub a:hover{text-decoration-thickness:3px}
 .sub a:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:2px}
 .count{text-align:right}
 .count b{display:block;font-weight:800;font-size:clamp(44px,8vw,72px);line-height:1;letter-spacing:-.03em;white-space:nowrap}
-.count span{color:#dfe3ff}
+.count span{color:var(--subInk)}
 .wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:5px}
 .tile{position:relative;aspect-ratio:2/3;border:0;border-radius:5px;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.28);cursor:pointer;padding:0;overflow:hidden;transition:transform .2s}
 .tile img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) brightness(.75);opacity:.5}
@@ -39,7 +39,7 @@ h1{font-weight:800;font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacin
 .tile:hover img{opacity:.8}
 .tile.on{box-shadow:0 0 0 3px var(--hit)}
 .tile.on img{filter:none;opacity:1}
-.tile.on::after{content:"";position:absolute;right:3px;bottom:3px;width:14px;height:14px;border-radius:50%;background:var(--hit) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231b1600' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E") center/10px no-repeat}
+.tile.on::after{content:"";position:absolute;right:3px;bottom:3px;width:14px;height:14px;border-radius:50%;background:var(--hit) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233a1307' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E") center/10px no-repeat}
 .tile .nc{display:grid;place-items:center;height:100%;padding:2px;font-size:9px;font-weight:700;line-height:1.1;color:#fff;text-align:center;opacity:.6;overflow-wrap:anywhere}
 .tile.on .nc{background:var(--hit);color:var(--hitInk);opacity:1}
 .tile:focus-visible{outline:3px solid #fff;outline-offset:2px}
@@ -59,7 +59,7 @@ h1{font-weight:800;font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacin
 .chip{font:inherit;font-size:14px;min-height:38px;padding:0 12px;border:1.5px solid transparent;border-radius:999px;background:var(--chip);color:var(--ink);cursor:pointer;white-space:nowrap}
 .chip small{color:var(--mute);font-size:13px;margin-left:4px;font-variant-numeric:tabular-nums}
 .chip[aria-pressed=true]{background:var(--band);color:#fff}
-.chip[aria-pressed=true] small{color:#dfe3ff}
+.chip[aria-pressed=true] small{color:var(--subInk)}
 button:focus-visible,.chip:focus-visible{outline:3px solid var(--band);outline-offset:2px}
 .status{margin:10px 0 0;font-size:13px;color:var(--mute)}
 ol{list-style:none;margin:0;padding:0}
@@ -107,12 +107,12 @@ li:not(.on):not(.now) .stars{display:none}
 .star.lit{color:#f2a900}
 .stars:hover .star{color:#f2a900}
 .stars .star:hover~.star{color:var(--line)}
-li.now label{background:light-dark(#eef0ff,#191d3d)}
+li.now label{background:var(--nowRow)}
 .tile.now{box-shadow:0 0 0 3px #fff}
 .tile.now img{filter:none;opacity:1}
 .tile.now .nc{background:#fff;color:var(--band);opacity:1}
-.tile.now::after{content:"";position:absolute;right:3px;bottom:3px;width:14px;height:14px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14l11-7z' fill='%232433e6'/%3E%3C/svg%3E") center/10px no-repeat}
-.nowp{margin:14px 0 0;color:#dfe3ff;font-size:15px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.tile.now::after{content:"";position:absolute;right:3px;bottom:3px;width:14px;height:14px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14l11-7z' fill='%230d5c63'/%3E%3C/svg%3E") center/10px no-repeat}
+.nowp{margin:14px 0 0;color:var(--subInk);font-size:15px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .nowp button{font:inherit;font-size:15px;font-weight:500;color:#fff;background:rgba(255,255,255,.16);border:0;border-radius:999px;padding:0 12px;min-height:34px;cursor:pointer}
 .nowp button:hover{background:rgba(255,255,255,.28)}
 .sort{font:inherit;font-size:15px;height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:0 10px}
@@ -296,7 +296,7 @@ const stateOf=id=>status.get(id)||"";
 let view="all",plat="",q="",sort="list";
 let db=null,col=null,live=false;const pending=new Set();
 const $=id=>document.getElementById(id);
-const tick='<svg viewBox="0 0 24 24" fill="none" stroke="#1b1600" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
+const tick='<svg viewBox="0 0 24 24" fill="none" stroke="#3a1307" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
 const ban='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>';
 const playIcon='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
 const penIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>';
